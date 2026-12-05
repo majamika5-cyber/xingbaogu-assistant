@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+settings.json
+settings.json.new
+player-recipes.json
+player-recipes.json.new
