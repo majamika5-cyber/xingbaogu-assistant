@@ -186,7 +186,6 @@ sealed class RecipeOverlay : Window
         {
             handle = new WindowInteropHelper(this).Handle;
             GameWindow.KeepOverlayInactive(handle);
-            GameWindow.SetWindowDisplayAffinity(handle, 0x11);
             HwndSource.FromHwnd(handle)?.AddHook((nint hwnd, int message, nint wParam, nint lParam, ref bool handled) =>
             {
                 const int mouseActivate = 0x0021;
@@ -342,7 +341,7 @@ sealed class RecipeOverlay : Window
     public void Display(DrawingRectangle bounds)
     {
         // Position in the open space between the left panel and right-edge controls.
-        if (bounds.Width < 900 || bounds.Height < 500)
+        if (bounds.Width < ScreenVision.Reference.Width || bounds.Height < ScreenVision.Reference.Height)
         {
             Clear();
             return;
@@ -371,9 +370,3 @@ sealed class RecipeOverlay : Window
         Opacity = 1;
     }
 }
-
-
-
-
-
-

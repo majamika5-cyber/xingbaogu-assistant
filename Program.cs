@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using Forms = System.Windows.Forms;
+using Point = System.Drawing.Point;
 
 namespace Cookbook;
 
@@ -40,8 +41,11 @@ static class Program
         Console.OpenStandardInput().CopyTo(input);
         input.Position = 0;
         using var original = Image.FromStream(input);
-        using var frame = ScreenVision.Normalize(original);
-        var page = ScreenVision.Detect(frame);
+        using var preview = ScreenVision.Normalize(original);
+        Rectangle viewport = ScreenVision.FindViewport(preview, original.Size);
+        using var cropped = viewport.Size == original.Size ? null : ScreenVision.Normalize(original, viewport);
+        Bitmap frame = cropped ?? preview;
+        var page = ScreenVision.Detect(frame, out _, out Point offset);
         Console.WriteLine(page);
         if (page != CookingPage.Recipe)
             return 0;
@@ -49,8 +53,8 @@ static class Program
         using var reader = new TitleReader();
         try
         {
-            string title = ScreenVision.MatchKnownTitle(ScreenVision.ReadTitleMask(frame))
-                ?? reader.ReadAsync(ScreenVision.ReadTitleImage(original)).GetAwaiter().GetResult();
+            string title = ScreenVision.MatchKnownTitle(ScreenVision.ReadTitleMask(frame, offset))
+                ?? reader.ReadAsync(ScreenVision.ReadTitleImage(original, viewport, offset)).GetAwaiter().GetResult();
             Console.WriteLine(Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(title)));
             var book = new RecipeBook();
             book.Reload();
@@ -68,6 +72,8 @@ static class Program
 sealed class Assistant : IDisposable
 {
     private readonly RecipeBook book = new();
+    private readonly CookingDiagnostics diagnostics = new();
+    private DateTime nextVisionLog;
     private readonly TrayArt art = new();
     private readonly Forms.NotifyIcon tray;
     private readonly Forms.ToolStripMenuItem stopAction;
@@ -81,6 +87,7 @@ sealed class Assistant : IDisposable
     private bool reading;
     private bool stopped;
     private byte[]? lastReadTitle;
+    private int titleReadAttempts;
     private DateTime lastReadAt;
     private string currentTitle = "";
     private string? readError;
@@ -88,7 +95,8 @@ sealed class Assistant : IDisposable
     public Assistant(DesktopSettings settings)
     {
         book.Reload();
-        launcher = new LauncherWindow(book, art, Start, Stop, settings);
+        launcher = new LauncherWindow(book, art, Start, Stop, settings, diagnostics);
+        diagnostics.Record("助手启动");
         launcher.Closing += (_, eventArgs) =>
         {
             if (stopped)
@@ -136,11 +144,14 @@ sealed class Assistant : IDisposable
     {
         if (!GameWindow.IsWindow(window.Handle))
         {
+            diagnostics.Record("启动失败：所选窗口已关闭");
             launcher.SetStatus("游戏窗口已关闭，请刷新后重新选择。");
             return;
         }
         ResetView();
         target = window.Handle;
+        nextVisionLog = DateTime.MinValue;
+        diagnostics.State("开始烹饪识别");
         stopAction.Enabled = true;
         tray.Text = "杏鲍菇助手 · 烹饪识别";
         book.Reload();
@@ -153,6 +164,7 @@ sealed class Assistant : IDisposable
 
     private void Stop()
     {
+        diagnostics.State("停止识别");
         timer.Stop();
         target = 0;
         ResetView();
@@ -171,9 +183,12 @@ sealed class Assistant : IDisposable
 
     private void ChangePage()
     {
+        if (overlay.IsVisible)
+            diagnostics.State("问号覆盖层已隐藏", "overlay");
         overlay.Clear();
         recipeTitles.Reset();
         lastReadTitle = null;
+        titleReadAttempts = 0;
         currentTitle = "";
         readError = null;
         if (cookPages.ActivePage == CookingPage.FreeCooking)
@@ -196,55 +211,84 @@ sealed class Assistant : IDisposable
         if (!GameWindow.IsWindow(target))
         {
             Stop();
+            diagnostics.Record("目标窗口已关闭");
             launcher.SetStatus("游戏窗口已关闭 · 刷新并重新选择窗口");
             return;
         }
 
         nint foreground = GameWindow.GetForegroundWindow();
-        if ((foreground != target && foreground != overlay.Handle) || GameWindow.IsIconic(target))
+        if ((foreground != target && (foreground == 0 || foreground != overlay.Handle)) || GameWindow.IsIconic(target))
         {
+            diagnostics.State(GameWindow.IsIconic(target) ? "目标窗口已最小化" : "目标窗口不在前台");
             ResetView();
             return;
         }
 
         var bounds = GameWindow.Bounds(target);
-        double aspect = bounds.Height > 0 ? (double)bounds.Width / bounds.Height : 0;
-        if (bounds.Width < 900 || bounds.Height < 500 || Math.Abs(aspect - 16.0 / 9.0) > 0.15)
+        uint dpi = GameWindow.GetDpiForWindow(target);
+        string geometry = $"{bounds.Width}×{bounds.Height}，DPI {dpi}";
+        if (bounds.Width < ScreenVision.Reference.Width || bounds.Height < ScreenVision.Reference.Height)
         {
             ResetView();
-            launcher.SetStatus("首版使用约 16:9 的窗口化或无边框画面。");
+            diagnostics.State($"窗口尺寸或比例不支持：{geometry}");
+            launcher.SetStatus("游戏窗口太小。请放大窗口或切到无边框模式。");
             return;
         }
 
         try
         {
             using var screen = GameWindow.Capture(bounds);
-            using var frame = ScreenVision.Normalize(screen);
-            await UpdateFromFrame(frame, bounds, screen);
+            using var preview = ScreenVision.Normalize(screen);
+            if (ScreenVision.LooksBlank(preview))
+            {
+                if (cookPages.Observe(CookingPage.Other))
+                    ChangePage();
+                diagnostics.State($"捕获画面疑似黑屏：{geometry}");
+                launcher.SetStatus("捕获画面疑似黑屏。可切换到无边框或窗口化后重试。");
+                return;
+            }
+
+            Rectangle viewport = ScreenVision.FindViewport(preview, screen.Size);
+            using var cropped = viewport.Size == screen.Size ? null : ScreenVision.Normalize(screen, viewport);
+            var overlayBounds = new Rectangle(bounds.X + viewport.X, bounds.Y + viewport.Y,
+                viewport.Width, viewport.Height);
+            bool recovered = diagnostics.State($"捕获成功：{geometry}，有效画面 {viewport.Width}×{viewport.Height}");
+            if (recovered && cookPages.ActivePage == CookingPage.Other)
+                launcher.SetStatus("烹饪识别已开启 · 等待进入制作页或自由烹饪");
+            await UpdateFromFrame(cropped ?? preview, overlayBounds, screen, viewport);
         }
         catch (Exception error) when (error is Win32Exception or System.Runtime.InteropServices.ExternalException or ArgumentException)
         {
             if (cookPages.Observe(CookingPage.Other))
                 ChangePage();
+            diagnostics.State($"捕获或显示失败：{geometry}，{error.GetType().Name} 0x{error.HResult:X8}");
             launcher.SetStatus("无法捕获选定窗口。可切换到无边框或窗口化后重试。");
         }
     }
 
-    private async Task UpdateFromFrame(Bitmap frame, Rectangle bounds, Image fullResolution)
+    private async Task UpdateFromFrame(Bitmap frame, Rectangle bounds, Image fullResolution, Rectangle viewport)
     {
-        var page = ScreenVision.Detect(frame);
-        if (cookPages.Observe(page))
+        var page = ScreenVision.Detect(frame, out var clues, out Point offset);
+        bool changed = cookPages.Observe(page);
+        if (changed)
             ChangePage();
+        if (changed || DateTime.UtcNow >= nextVisionLog)
+        {
+            diagnostics.Record($"画面判定 {page}，稳定页面 {cookPages.ActivePage}，线索（标题条、底板、食材槽、自由页）{clues}，偏移 {offset.X},{offset.Y}");
+            nextVisionLog = DateTime.UtcNow.AddSeconds(5);
+        }
         if (page == CookingPage.Other || page != cookPages.ActivePage)
             return;
 
         overlay.Display(bounds);
+        diagnostics.State(overlay.IsVisible ? $"问号覆盖层已显示：{page}" : "问号覆盖层无法显示：可用空间不足", "overlay");
         if (page == CookingPage.FreeCooking)
             return;
 
-        byte[] observedTitle = ScreenVision.ReadTitleMask(frame);
+        byte[] observedTitle = ScreenVision.ReadTitleMask(frame, offset);
         if (recipeTitles.Observe(observedTitle))
         {
+            titleReadAttempts = 0;
             currentTitle = "";
             readError = null;
             UpdateCard();
@@ -258,16 +302,24 @@ sealed class Assistant : IDisposable
 
         reading = true;
         lastReadTitle = activeTitle;
+        titleReadAttempts++;
         lastReadAt = DateTime.UtcNow;
         try
         {
             string? knownTitle = ScreenVision.MatchKnownTitle(activeTitle);
-            string title = knownTitle ?? await reader.ReadAsync(ScreenVision.ReadTitleImage(fullResolution));
+            string title = knownTitle ?? await reader.ReadAsync(ScreenVision.ReadTitleImage(fullResolution, viewport, offset));
             if (knownTitle is null && book.Find(title) is null && ReferenceEquals(activeTitle, recipeTitles.ActiveTitle))
-                title = await RetryTitle(fullResolution, title);
+                title = await RetryTitle(fullResolution, viewport, offset, title);
             if (ReferenceEquals(activeTitle, recipeTitles.ActiveTitle))
             {
                 currentTitle = title;
+                RecipeMatch result = book.Match(title);
+                if (result.Candidates.Length == 0 && !result.IsExact && titleReadAttempts == 1)
+                    lastReadTitle = null;
+                string outcome = result.IsExact ? "菜名精确匹配"
+                    : result.Candidates.Length > 0 ? "菜名有相近候选"
+                    : title.Length == 0 ? "菜名未读出" : "菜名无匹配";
+                diagnostics.Record(outcome);
                 readError = title.Length == 0 ? "未识别到菜名。" : null;
                 UpdateCard();
             }
@@ -276,6 +328,9 @@ sealed class Assistant : IDisposable
         {
             if (ReferenceEquals(activeTitle, recipeTitles.ActiveTitle))
             {
+                if (titleReadAttempts == 1 && error is (TimeoutException or IOException or Win32Exception))
+                    lastReadTitle = null;
+                diagnostics.Record($"菜名读取失败：{error.GetType().Name}");
                 readError = error is InvalidOperationException ? error.Message : "读取菜名失败，请查看游戏窗口。";
                 UpdateCard();
             }
@@ -288,12 +343,12 @@ sealed class Assistant : IDisposable
         }
     }
 
-    private async Task<string> RetryTitle(Image frame, string firstReading)
+    private async Task<string> RetryTitle(Image frame, Rectangle viewport, Point offset, string firstReading)
     {
         RecipeMatch first = book.Match(firstReading);
         try
         {
-            string secondReading = await reader.ReadAsync(ScreenVision.ReadTitleImage(frame, softerContrast: true));
+            string secondReading = await reader.ReadAsync(ScreenVision.ReadTitleImage(frame, viewport, offset, softerContrast: true));
             RecipeMatch second = book.Match(secondReading);
             if (second.IsExact || (first.Candidates.Length == 0 && (second.Candidates.Length > 0 || firstReading.Length == 0)))
                 return secondReading;
@@ -344,7 +399,3 @@ sealed class Assistant : IDisposable
         art.Dispose();
     }
 }
-
-
-
-

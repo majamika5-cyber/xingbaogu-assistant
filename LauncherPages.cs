@@ -1,6 +1,8 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
+using Microsoft.Win32;
 using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
@@ -98,7 +100,7 @@ sealed partial class LauncherWindow
         steps.Children.Add(TutorialStep("3", "返回或停止",
             "点任务栏上的助手图标可以回到主窗口。在「烹饪助手」或托盘菜单里可以停止识别。", "饮品"));
         page.Children.Add(steps);
-        var tip = Theme.Text("看不到「？」时，先确认游戏在前台，并使用约 16:9 的窗口化或无边框模式。", 13, Theme.Muted);
+        var tip = Theme.Text("看不到「？」时，先确认游戏在前台。可以切换到无边框或窗口化，再从「设置」导出日志。", 13, Theme.Muted);
         tip.Margin = new Thickness(0, 4, 0, 12);
         page.Children.Add(tip);
         var open = Theme.Button("前往烹饪助手", (_, _) => openModules());
@@ -149,6 +151,7 @@ sealed partial class LauncherWindow
         card.Margin = new Thickness(0, 14, 0, 0);
         page.Children.Add(card);
         page.Children.Add(CreateVersionCard());
+        page.Children.Add(CreateDiagnosticsCard());
         return Page(page);
     }
 
@@ -157,8 +160,7 @@ sealed partial class LauncherWindow
     private Border CreateVersionCard()
     {
         var content = new DockPanel();
-        var version = typeof(LauncherWindow).Assembly.GetName().Version ?? new Version(1, 0);
-        string label = "v" + version.ToString(version.Build > 0 ? 3 : 2);
+        string label = CookingDiagnostics.VersionLabel;
         var pageAvailable = Uri.TryCreate(UpdatePageUrl, UriKind.Absolute, out var updatePage) && updatePage.Scheme == Uri.UriSchemeHttps;
 
         var update = Theme.Button("检查更新", (_, _) =>
@@ -195,6 +197,58 @@ sealed partial class LauncherWindow
         var card = Card(content);
         card.Margin = new Thickness(0, 12, 0, 0);
         return card;
+    }
+
+    private Border CreateDiagnosticsCard()
+    {
+        var content = new StackPanel();
+        content.Children.Add(Theme.Text("故障诊断", 16, bold: true));
+        var description = Theme.Text("复现后导出本次运行的日志。提交会打开 GitHub 草稿，发布后可公开查看。", 13, Theme.Muted);
+        description.Margin = new Thickness(0, 4, 0, 10);
+        content.Children.Add(description);
+        var actions = new WrapPanel();
+        var export = Theme.Button("导出日志", (_, _) => ExportDiagnostics(), Theme.Secondary);
+        export.Margin = new Thickness(0, 0, 8, 0);
+        actions.Children.Add(export);
+        actions.Children.Add(Theme.Button("提交错误日志", (_, _) => OpenIssueDraft(), Theme.Secondary));
+        content.Children.Add(actions);
+        var card = Card(content);
+        card.Margin = new Thickness(0, 12, 0, 0);
+        return card;
+    }
+
+    private void ExportDiagnostics()
+    {
+        var dialog = new SaveFileDialog
+        {
+            Title = "导出识别日志",
+            FileName = $"杏鲍菇助手-诊断-{DateTime.Now:yyyyMMdd-HHmmss}.txt",
+            Filter = "文本文件 (*.txt)|*.txt"
+        };
+        if (dialog.ShowDialog(this) != true)
+            return;
+
+        try
+        {
+            File.WriteAllText(dialog.FileName, diagnostics.Report(), System.Text.Encoding.UTF8);
+            SetStatus("诊断日志已导出。");
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            SetStatus("无法保存日志，请选择可写入的位置。");
+        }
+    }
+
+    private void OpenIssueDraft()
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(diagnostics.IssueDraft().AbsoluteUri) { UseShellExecute = true })?.Dispose();
+        }
+        catch (Exception error) when (error is Win32Exception or InvalidOperationException)
+        {
+            SetStatus("无法打开 GitHub，请导出日志后发送给维护者。");
+        }
     }
 
     private RadioButton ThemeChoice(string label, AppearanceMode mode)
@@ -360,7 +414,3 @@ sealed partial class LauncherWindow
             ShowRecipeEditor(recipe);
     }
 }
-
-
-
-

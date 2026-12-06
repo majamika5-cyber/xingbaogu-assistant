@@ -19,13 +19,15 @@ sealed partial class LauncherWindow : Window
     private readonly ComboBox windows = new() { MaxWidth = 500, MaxDropDownHeight = 240, HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly TextBlock status = Theme.Text("待命 · 选择烹饪开始识别", 13, Theme.Muted);
     private readonly DesktopSettings settings;
+    private readonly CookingDiagnostics diagnostics;
     private readonly RecipeBook book;
     private readonly RecipeGallery gallery;
     private readonly DispatcherTimer resizeSave;
 
-    public LauncherWindow(RecipeBook book, TrayArt art, Action<WindowChoice> start, Action stop, DesktopSettings settings)
+    public LauncherWindow(RecipeBook book, TrayArt art, Action<WindowChoice> start, Action stop, DesktopSettings settings, CookingDiagnostics diagnostics)
     {
         this.settings = settings;
+        this.diagnostics = diagnostics;
         this.book = book;
         Title = "杏鲍菇助手";
         UseLayoutRounding = true;
@@ -252,7 +254,3 @@ sealed partial class LauncherWindow : Window
     public void SetStatus(string text) => status.Text = text;
 
 }
-
-
-
-
