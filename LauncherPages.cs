@@ -34,17 +34,17 @@ sealed partial class LauncherWindow
         return header;
     }
 
-    private UIElement CreateModules(Action<WindowChoice> start, Action stop, Action openGallery)
+    private UIElement CreateModules(Action<WindowChoice> start, Action stop, Action openGallery, Action openNeighbors)
     {
         var page = Panel();
-        page.Children.Add(CookbookArt.Banner("烹饪助手", "进入制作页后，点游戏画面里的「？」查看配方。", 165));
+        page.Children.Add(CookbookArt.Banner("识别助手", "烹饪、星订单查配方，聊天看喜好。", 180));
 
-        var row = new Grid { Margin = new Thickness(0, 16, 0, 0) };
-        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(3, GridUnitType.Star) });
-        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) });
+        var row = new Grid { Margin = new Thickness(0, 18, 0, 0) };
+
 
         var capture = new StackPanel();
         capture.Children.Add(Theme.Text("游戏窗口", 18, bold: true));
+        windows.MaxWidth = double.PositiveInfinity;
         windows.Margin = new Thickness(0, 12, 0, 0);
         windows.Padding = new Thickness(10, 6, 10, 6);
         windows.Foreground = Theme.Ink;
@@ -53,12 +53,15 @@ sealed partial class LauncherWindow
         capture.Children.Add(windows);
 
         var actions = new WrapPanel { Margin = new Thickness(0, 13, 0, 0) };
-        var startButton = Theme.Button("开始烹饪识别", (_, _) =>
+        var startButton = Theme.Button("开始识别", (_, _) =>
         {
             if (windows.SelectedItem is WindowChoice selected && selected.Handle != 0)
                 start(selected);
             else
+            {
+                diagnostics.Record($"No selection, available={Math.Max(0, windows.Items.Count - 1)}");
                 SetStatus("请选择游戏窗口。若列表里找不到游戏，请启动游戏后刷新。");
+            }
         });
         startButton.Margin = new Thickness(0, 0, 7, 6);
         actions.Children.Add(startButton);
@@ -71,20 +74,29 @@ sealed partial class LauncherWindow
         capture.Children.Add(actions);
         row.Children.Add(Card(capture));
 
-        var recipes = new StackPanel();
-        recipes.Children.Add(new Border { Background = CookbookArt.RecipeShortcut(), CornerRadius = new CornerRadius(10), Height = 67 });
-        var heading = Theme.Text("菜谱查询", 17, bold: true);
-        heading.Margin = new Thickness(0, 9, 0, 0);
-        recipes.Children.Add(heading);
-        var browse = Theme.Button("打开菜谱", (_, _) => openGallery(), Theme.Secondary);
-        browse.Margin = new Thickness(0, 8, 0, 0);
-        browse.HorizontalAlignment = HorizontalAlignment.Left;
-        recipes.Children.Add(browse);
-        var library = Card(recipes);
-        library.Margin = new Thickness(12, 0, 0, 0);
-        Grid.SetColumn(library, 1);
-        row.Children.Add(library);
         page.Children.Add(row);
+        var shortcuts = new UniformGrid { Columns = 2, Margin = new Thickness(0, 16, 0, 0) };
+        Border Shortcut(string title, string hint, string action, Action open, string tint)
+        {
+            var body = new StackPanel();
+            body.Children.Add(Theme.Text(title, 18, bold: true));
+            var caption = Theme.Text(hint, 13, Theme.Muted);
+            caption.Margin = new Thickness(0, 6, 0, 14);
+            body.Children.Add(caption);
+            var go = Theme.Button(action + "  →", (_, _) => open(), Theme.Secondary);
+            go.Background = Theme.Surface;
+            go.HorizontalAlignment = HorizontalAlignment.Left;
+            body.Children.Add(go);
+            return new Border { Child = body, Padding = new Thickness(19, 15, 19, 15),
+                Background = Theme.CategoryFill(tint), CornerRadius = new CornerRadius(16) };
+        }
+        var food = Shortcut("菜谱查询", "按食材、厨具和品质查找配方", "查看菜谱", openGallery, "汤羹");
+        food.Margin = new Thickness(0, 0, 7, 0);
+        shortcuts.Children.Add(food);
+        var friends = Shortcut("友邻喜好", "按名字或礼物查找送礼建议", "查看友邻", openNeighbors, "主食");
+        friends.Margin = new Thickness(7, 0, 0, 0);
+        shortcuts.Children.Add(friends);
+        page.Children.Add(shortcuts);
         return Page(page);
     }
 
@@ -94,16 +106,20 @@ sealed partial class LauncherWindow
         page.Children.Add(Theme.Text("使用教学", 29, bold: true));
         var steps = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         steps.Children.Add(TutorialStep("1", "选中游戏窗口",
-            "先启动《星布谷地》。在「烹饪助手」选择游戏窗口，点击「开始烹饪识别」。助手会最小化到任务栏。", "主食"));
+            "先启动《星布谷地》。在「识别助手」选择游戏窗口，点击「开始识别」。助手会最小化到任务栏。", "主食"));
         steps.Children.Add(TutorialStep("2", "在游戏里点「？」",
             "进入一道菜的制作页，点「？」查看这道菜的配方。进入自由烹饪时，点「？」可以浏览自由烹饪菜单。", "汤羹"));
-        steps.Children.Add(TutorialStep("3", "返回或停止",
-            "点任务栏上的助手图标可以回到主窗口。在「烹饪助手」或托盘菜单里可以停止识别。", "饮品"));
+        steps.Children.Add(TutorialStep("3", "和友邻聊天",
+            "对话框右侧的问号可以查看喜欢、反感的类型和偏爱礼物。姓名没读准时点「切换友邻」。", "甜点"));
+        steps.Children.Add(TutorialStep("4", "星订单查配方",
+            "打开星订单，点菜品旁的「？」查看配方。隐藏需求要等接单后菜名揭露并识别成功。", "烧烤"));
+        steps.Children.Add(TutorialStep("5", "返回或停止",
+            "点任务栏上的助手图标可以回到主窗口。在「识别助手」或托盘菜单里可以停止识别。", "饮品"));
         page.Children.Add(steps);
         var tip = Theme.Text("看不到「？」时，先确认游戏在前台。可以切换到无边框或窗口化，再从「设置」导出日志。", 13, Theme.Muted);
         tip.Margin = new Thickness(0, 4, 0, 12);
         page.Children.Add(tip);
-        var open = Theme.Button("前往烹饪助手", (_, _) => openModules());
+        var open = Theme.Button("前往识别助手", (_, _) => openModules());
         open.HorizontalAlignment = HorizontalAlignment.Left;
         page.Children.Add(open);
         return Page(page);
@@ -159,7 +175,9 @@ sealed partial class LauncherWindow
             button.Content = "检查中…";
             try
             {
+                diagnostics.Record("Catalog update started");
                 string result = await book.UpdateCatalogAsync();
+                diagnostics.Record($"Catalog result={CatalogStatus(result)} entries={book.Entries.Length}");
                 gallery.RefreshRecipes();
                 SetStatus(result);
             }
@@ -226,30 +244,61 @@ sealed partial class LauncherWindow
         return card;
     }
 
+    private static string CatalogStatus(string message) =>
+        message.StartsWith("连接") ? "network-error" : message.StartsWith("在线") ? "invalid-data" :
+        message.StartsWith("更新失败") ? "write-error" : message.StartsWith("无法") ? "read-error" :
+        message.StartsWith("已更新") ? "updated" : "current";
+
     private Border CreateDiagnosticsCard()
     {
         var content = new StackPanel();
         content.Children.Add(Theme.Text("故障诊断", 16, bold: true));
-        var description = Theme.Text("复现后导出本次运行的日志。提交会打开 GitHub 草稿，发布后可公开查看。", 13, Theme.Muted);
+        var description = Theme.Text("复现后选择症状并导出英文报告。记录识别状态、匹配的友邻和操作时间，不保存截图或识别原文。", 13, Theme.Muted);
         description.Margin = new Thickness(0, 4, 0, 10);
         content.Children.Add(description);
         var actions = new WrapPanel();
-        var export = Theme.Button("导出日志", (_, _) => ExportDiagnostics(), Theme.Secondary);
+        var symptom = new ComboBox
+        {
+            ItemsSource = new[] { "其他问题", "没有问号", "点问号没反应", "卡片自动消失", "菜谱识别错误", "友邻识别错误", "程序崩溃或卡住", "更新或保存失败", "星订单识别错误" },
+            SelectedIndex = 0, Width = 165, Margin = new Thickness(0, 0, 8, 0),
+            Template = Parse<ControlTemplate>(ComboLayout), ItemContainerStyle = Parse<Style>(ComboItemStyle),
+            Foreground = Theme.Ink, Padding = new Thickness(10, 6, 10, 6)
+        };
+        string[] symptoms = ["Other", "Missing overlay", "Click ignored", "Card disappeared", "Wrong recipe",
+            "Wrong neighbor", "Crash or hang", "Update or save failure", "Star order recognition"];
+        actions.Children.Add(symptom);
+        var history = new CheckBox { Content = "导出时包含上次运行记录", Foreground = Theme.Ink,
+            IsChecked = diagnostics.HasPrevious, IsEnabled = diagnostics.HasPrevious, Margin = new Thickness(0, 10, 0, 5) };
+        var export = Theme.Button("导出日志", (_, _) =>
+        {
+            diagnostics.Record($"Symptom: {symptoms[Math.Max(0, symptom.SelectedIndex)]}");
+            ExportDiagnostics(history.IsChecked == true);
+        }, Theme.Secondary);
         export.Margin = new Thickness(0, 0, 8, 0);
         actions.Children.Add(export);
-        actions.Children.Add(Theme.Button("提交错误日志", (_, _) => OpenIssueDraft(), Theme.Secondary));
+        actions.Children.Add(Theme.Button("GitHub 反馈", (_, _) =>
+        {
+            diagnostics.Record($"Symptom: {symptoms[Math.Max(0, symptom.SelectedIndex)]}");
+            OpenIssueDraft();
+        }, Theme.Secondary));
         content.Children.Add(actions);
+        if (diagnostics.HasPrevious) content.Children.Add(history);
+        var note = Theme.Text("", 12, Theme.Muted);
+        note.Margin = new Thickness(0, 8, 0, 0);
+        note.Loaded += (_, _) => note.Text = (diagnostics.Persistent ? "本地保留最近两次运行。" : "日志仅在内存中，请退出前导出。")
+            + "GitHub 仅打开本次摘要草稿，发布后公开。";
+        content.Children.Add(note);
         var card = Card(content);
         card.Margin = new Thickness(0, 12, 0, 0);
         return card;
     }
 
-    private void ExportDiagnostics()
+    private void ExportDiagnostics(bool includePrevious)
     {
         var dialog = new SaveFileDialog
         {
             Title = "导出识别日志",
-            FileName = $"杏鲍菇助手-诊断-{DateTime.Now:yyyyMMdd-HHmmss}.txt",
+            FileName = $"Xingbaogu-Diagnostics-{DateTime.Now:yyyyMMdd-HHmmss}.txt",
             Filter = "文本文件 (*.txt)|*.txt"
         };
         if (dialog.ShowDialog(this) != true)
@@ -257,7 +306,7 @@ sealed partial class LauncherWindow
 
         try
         {
-            File.WriteAllText(dialog.FileName, diagnostics.Report(), System.Text.Encoding.UTF8);
+            File.WriteAllText(dialog.FileName, diagnostics.Export(includePrevious), System.Text.Encoding.UTF8);
             SetStatus("诊断日志已导出。");
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)

@@ -12,8 +12,8 @@ namespace Cookbook;
 
 static class CookbookArt
 {
-    private static readonly BitmapSource? hero = Load("星球厨房横幅.png");
-    private static readonly BitmapSource? shortcut = Load("星球食谱入口.png");
+    private static readonly BitmapSource? hero = Load("友邻小镇.png");
+
 
     private static BitmapSource? Load(string asset)
     {
@@ -27,45 +27,22 @@ static class CookbookArt
         return image;
     }
 
-    public static Brush RecipeShortcut() => shortcut is null
-        ? Theme.CategoryFill("主食")
-        : new ImageBrush(shortcut) { Stretch = Stretch.UniformToFill };
-
     public static Border Banner(string heading, string description, double height)
     {
-        var text = new StackPanel { Margin = new Thickness(22, 0, 18, 0), VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(Theme.Text(heading, 29, Brushes.White, bold: true));
-        var subtitle = Theme.Text(description, 13, Theme.Brush("#EEF1FF"));
-        subtitle.MaxWidth = 245;
+        var text = new StackPanel { Margin = new Thickness(26, 0, 18, 0), VerticalAlignment = VerticalAlignment.Center };
+        text.Children.Add(Theme.Text(heading, 29, Theme.Brush("#15483F"), bold: true));
+        var subtitle = Theme.Text(description, 14, Theme.Brush("#27564D"));
+        subtitle.MaxWidth = 216;
         subtitle.HorizontalAlignment = HorizontalAlignment.Left;
-        subtitle.Margin = new Thickness(0, 5, 0, 0);
+        subtitle.Margin = new Thickness(0, 6, 0, 0);
         text.Children.Add(subtitle);
-        var layers = new Grid();
-        layers.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) });
-        layers.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(3, GridUnitType.Star) });
-        var tone = Color.FromRgb(56, 80, 169);
-        if (hero is not null)
-        {
-            var artwork = new Border
-            {
-                Background = new ImageBrush(hero) { Stretch = Stretch.UniformToFill, AlignmentX = AlignmentX.Right },
-                CornerRadius = new CornerRadius(0, 16, 16, 0)
-            };
-            Grid.SetColumn(artwork, 1);
-            layers.Children.Add(artwork);
-            var blend = new Border
-            {
-                Background = new LinearGradientBrush(
-                    [new GradientStop(tone, 0), new GradientStop(Color.FromArgb(0, tone.R, tone.G, tone.B), 0.33)], 0)
-            };
-            Grid.SetColumn(blend, 1);
-            layers.Children.Add(blend);
-        }
-        Grid.SetColumnSpan(text, 2);
-        layers.Children.Add(text);
-        var background = new LinearGradientBrush([new GradientStop(Color.FromRgb(42, 56, 127), 0),
-            new GradientStop(tone, 0.40), new GradientStop(Color.FromRgb(82, 113, 218), 1)], 0);
-        return new Border { Height = height, Background = background, CornerRadius = new CornerRadius(16), Child = layers };
+        Brush background = hero is null ? Theme.Brush("#C4E9DB") :
+            new ImageBrush(hero) { Stretch = Stretch.UniformToFill, AlignmentX = AlignmentX.Right };
+        return new Border { Background = background, Height = height, CornerRadius = new CornerRadius(19),
+            Child = new Border { Child = text, CornerRadius = new CornerRadius(19),
+                Background = new LinearGradientBrush([new GradientStop(Color.FromRgb(210, 245, 232), 0),
+                    new GradientStop(Color.FromArgb(208, 210, 245, 232), 0.30),
+                    new GradientStop(Colors.Transparent, 0.66)], 0) } };
     }
 }
 

@@ -84,10 +84,11 @@ sealed class RecipeChangeManager : Window
         try
         {
             book.RestorePlayerRecipe(change.Id);
+            book.Log?.Record("Recipe restored");
             Changed = true;
             RefreshList();
         }
         catch (InvalidOperationException problem) { status.Text = problem.Message; }
-        catch (Exception problem) when (problem is IOException or UnauthorizedAccessException) { status.Text = "保存失败，请检查发布目录是否可写。"; }
+        catch (Exception problem) when (problem is IOException or UnauthorizedAccessException) { book.Log?.Record($"Restore failed {CookingDiagnostics.ErrorCode(problem)}"); status.Text = "保存失败，请检查发布目录是否可写。"; }
     }
 }

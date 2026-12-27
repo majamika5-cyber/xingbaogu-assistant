@@ -19,8 +19,8 @@ sealed class DesktopSettings
     private static string FilePath => Path.Combine(AppContext.BaseDirectory, "settings.json");
 
     public AppearanceMode Appearance { get; set; } = AppearanceMode.System;
-    public double WindowWidth { get; set; } = 950;
-    public double WindowHeight { get; set; } = 640;
+    public double WindowWidth { get; set; } = 1050;
+    public double WindowHeight { get; set; } = 730;
 
     public static DesktopSettings Load()
     {
@@ -51,5 +51,3 @@ sealed class DesktopSettings
             "AppsUseLightTheme", 1) is 0
     };
 }
-
-

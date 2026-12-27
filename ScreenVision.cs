@@ -12,7 +12,7 @@ using System.Text;
 
 namespace Cookbook;
 
-enum CookingPage { Other, Recipe, FreeCooking }
+enum CookingPage { Other, Recipe, FreeCooking, Dialogue, StarOrders }
 
 static class ScreenVision
 {
@@ -315,6 +315,9 @@ static class GameWindow
         const int noActivate = 0x08000000;
         SetWindowLong(hwnd, extendedStyle, GetWindowLong(hwnd, extendedStyle) | noActivate);
     }
+
+    public static bool IsGameTitle(string title) => title.Contains("星布谷地") ||
+        title.Contains("Petit Planet", StringComparison.OrdinalIgnoreCase);
 
     public static void PlaceOverlay(nint hwnd, int x, int y)
     {

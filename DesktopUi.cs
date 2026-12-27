@@ -22,15 +22,15 @@ static class Theme
     public static readonly SolidColorBrush Navy = ThemedBrush("#20353D");
     public static readonly SolidColorBrush Ink = ThemedBrush("#203536");
     public static readonly SolidColorBrush Muted = ThemedBrush("#496361");
-    public static readonly SolidColorBrush Mint = Brush("#B6E2CD");
-    public static readonly SolidColorBrush Cream = ThemedBrush("#F8F6EF");
-    public static readonly SolidColorBrush Sidebar = ThemedBrush("#EEF0E8");
-    public static readonly SolidColorBrush Surface = ThemedBrush("#FFFDF8");
-    public static readonly SolidColorBrush Line = ThemedBrush("#DADFD5");
-    public static readonly SolidColorBrush Secondary = ThemedBrush("#E7EEE5");
-    public static readonly SolidColorBrush Selection = ThemedBrush("#D8EBDD");
+    public static readonly SolidColorBrush Mint = Brush("#A1E5CD");
+    public static readonly SolidColorBrush Cream = ThemedBrush("#F5F7F5");
+    public static readonly SolidColorBrush Sidebar = ThemedBrush("#FAFCFA");
+    public static readonly SolidColorBrush Surface = ThemedBrush("#FFFFFF");
+    public static readonly SolidColorBrush Line = ThemedBrush("#DFE8E3");
+    public static readonly SolidColorBrush Secondary = ThemedBrush("#EAF1ED");
+    public static readonly SolidColorBrush Selection = ThemedBrush("#D5F1E6");
     public static readonly SolidColorBrush AccentInk = Brush("#203B40");
-    public static readonly SolidColorBrush HeaderInk = Brush("#F8F6EF");
+    public static readonly SolidColorBrush HeaderInk = Brush("#F5F7F5");
 
     private static readonly Dictionary<string, (SolidColorBrush Brush, string Light, string Dark)> categoryTints = new()
     {
@@ -56,12 +56,12 @@ static class Theme
         Set(Navy, dark ? "#17292F" : "#20353D");
         Set(Ink, dark ? "#EBF2EB" : "#203536");
         Set(Muted, dark ? "#A9BFBC" : "#496361");
-        Set(Cream, dark ? "#1D2D32" : "#F8F6EF");
-        Set(Sidebar, dark ? "#19292F" : "#EEF0E8");
-        Set(Surface, dark ? "#273A3E" : "#FFFDF8");
-        Set(Line, dark ? "#425657" : "#DADFD5");
-        Set(Secondary, dark ? "#33494C" : "#E7EEE5");
-        Set(Selection, dark ? "#365752" : "#D8EBDD");
+        Set(Cream, dark ? "#1D2D32" : "#F5F7F5");
+        Set(Sidebar, dark ? "#19292F" : "#FAFCFA");
+        Set(Surface, dark ? "#273A3E" : "#FFFFFF");
+        Set(Line, dark ? "#425657" : "#DFE8E3");
+        Set(Secondary, dark ? "#33494C" : "#EAF1ED");
+        Set(Selection, dark ? "#365752" : "#D5F1E6");
         foreach (var tint in categoryTints.Values)
             Set(tint.Brush, dark ? tint.Dark : tint.Light);
     }
@@ -141,10 +141,14 @@ sealed class RecipeOverlay : Window
     private readonly StackPanel candidates = new() { Visibility = Visibility.Collapsed };
     private readonly ScrollViewer cardScroll;
     private readonly StackPanel stack;
+    private readonly Grid dialogueSpace = new();
     private nint handle;
     private System.Drawing.Point? lastPosition;
 
     public nint Handle => handle;
+
+    internal CookingDiagnostics? Log { get; set; }
+    private long openedAt;
 
     public RecipeOverlay()
     {
@@ -177,6 +181,16 @@ sealed class RecipeOverlay : Window
             CornerRadius = new CornerRadius(14), Padding = new Thickness(13), Margin = new Thickness(0, 5, 3, 3),
             Width = 280, Visibility = Visibility.Collapsed,
             Child = cardScroll
+        };
+        card.IsVisibleChanged += (_, _) =>
+        {
+            if (card.IsVisible)
+            {
+                openedAt = Environment.TickCount64;
+                Log?.Count("Opened");
+                Log?.Record("Card became visible");
+            }
+            else Log?.Record($"Card hidden after={Environment.TickCount64 - openedAt}ms");
         };
         stack = new StackPanel();
         stack.Children.Add(question);
@@ -221,6 +235,31 @@ sealed class RecipeOverlay : Window
         candidates.Visibility = Visibility.Collapsed;
         candidates.Children.Clear();
         SetQuestionLabel("查看当前菜谱");
+    }
+
+    public void UpdateNeighbor(Neighbor? person, Action<Neighbor> choose)
+    {
+        UpdateRecipe(person?.Name ?? "选择友邻", person?.Summary ?? "姓名未确认，请点选正在对话的友邻。");
+        SetQuestionLabel("查看友邻喜好");
+        candidates.Visibility = Visibility.Visible;
+        if (person is not null)
+        {
+            var change = Theme.Button("切换友邻", (_, _) => UpdateNeighbor(null, choose), Theme.Secondary);
+            change.Focusable = false;
+            change.Margin = new Thickness(0, 8, 0, 0);
+            candidates.Children.Add(change);
+            return;
+        }
+        var list = new System.Windows.Controls.Primitives.UniformGrid { Columns = 2 };
+        foreach (var item in Neighbor.All)
+        {
+            var button = Theme.Button(item.Name, (_, _) => choose(item), Theme.Secondary);
+            button.Margin = new Thickness(2);
+            button.Padding = new Thickness(2, 5, 2, 5);
+            button.Focusable = false;
+            list.Children.Add(button);
+        }
+        candidates.Children.Add(list);
     }
 
     public void UpdateSuggestions(string recognized, RecipeMatch match, bool chosenByPlayer = false)
@@ -294,8 +333,12 @@ sealed class RecipeOverlay : Window
 
     private Button CreateQuestionButton()
     {
-        var button = Theme.Button("查看配方", (_, _) => card.Visibility = card.Visibility == Visibility.Visible
-            ? Visibility.Collapsed : Visibility.Visible, Brushes.Transparent);
+        var button = Theme.Button("查看配方", (_, _) =>
+        {
+            Log?.Count("Clicks");
+            Log?.Record(card.IsVisible ? "Click: collapse" : "Click: expand");
+            card.Visibility = card.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }, Brushes.Transparent);
         button.Width = 39;
         button.Height = 40;
         button.Padding = new Thickness(0);
@@ -303,8 +346,8 @@ sealed class RecipeOverlay : Window
         button.Focusable = false;
 
         var art = new Grid { Width = 38, Height = 38 };
-        var normal = Theme.Brush("#5264BB");
-        var hover = Theme.Brush("#3F50A1");
+        var normal = Theme.Brush("#268676");
+        var hover = Theme.Brush("#176659");
         var face = new Border
         {
             Width = 33, Height = 33, CornerRadius = new CornerRadius(17),
@@ -323,7 +366,7 @@ sealed class RecipeOverlay : Window
         art.Children.Add(new System.Windows.Shapes.Path
         {
             Data = Geometry.Parse("M31.5 1 L33.4 5.4 L37.5 7 L33.4 8.8 L31.5 13 L29.7 8.8 L25.4 7 L29.7 5.4 Z"),
-            Fill = Theme.Brush("#FFE1A3"), Stroke = Theme.Brush("#4656A5"), StrokeThickness = 0.8,
+            Fill = Theme.Brush("#FFE1A3"), Stroke = Theme.Brush("#286255"), StrokeThickness = 0.8,
             HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top
         });
         button.MouseEnter += (_, _) => { face.Background = hover; button.Opacity = 1; };
@@ -338,7 +381,36 @@ sealed class RecipeOverlay : Window
         System.Windows.Automation.AutomationProperties.SetName(question, label);
     }
 
-    public void Display(DrawingRectangle bounds)
+    internal bool Expanded => card.IsVisible;
+
+    internal void DisplayOrder(DrawingRectangle bounds, OrderSlot slot)
+    {
+        if (IsVisible) return;
+        SetQuestionLabel("查看星订单配方");
+        Opacity=0;
+        Show();
+        var dpi=VisualTreeHelper.GetDpi(this);
+        int x=bounds.X+(int)Math.Round(slot.Button.X*bounds.Width/720.0);
+        int y=bounds.Y+(int)Math.Round(slot.Button.Y*bounds.Height/405.0);
+        double unit=slot.Title.Width*bounds.Width/720.0;
+        double size=Math.Min(40*dpi.DpiScaleX,unit*.245);
+        double scale=size/(40*dpi.DpiScaleX);
+        question.LayoutTransform=new ScaleTransform(scale,scale);
+        double width=Math.Min(265*dpi.DpiScaleX,unit*1.94);
+        double cardScale=Math.Min(1,width/(210*dpi.DpiScaleX));
+        card.LayoutTransform=new ScaleTransform(cardScale,cardScale);
+        card.Width=width/(dpi.DpiScaleX*cardScale);
+        int left=Math.Clamp((int)(x-width*.81),bounds.Left+2,bounds.Right-(int)Math.Ceiling(width)-3);
+        int top=(int)(y-size/2);
+        question.Margin=new Thickness(Math.Max(0,(x-left-size/2)/dpi.DpiScaleX),0,0,0);
+        card.Margin=new Thickness(0,2,0,0);
+        cardScroll.MaxHeight=Math.Clamp((bounds.Bottom-top-size-8)/(dpi.DpiScaleY*cardScale)-32,55,220);
+        Place(new System.Drawing.Point(left,top));
+        Log?.Count("OverlayRequests");
+        Log?.Record($"Order button center={x},{y}");
+    }
+
+    public void Display(DrawingRectangle bounds, DialogueBox? dialogue = null)
     {
         // Position in the open space between the left panel and right-edge controls.
         if (bounds.Width < ScreenVision.Reference.Width || bounds.Height < ScreenVision.Reference.Height)
@@ -352,6 +424,46 @@ sealed class RecipeOverlay : Window
             Show();
         }
         var dpi = VisualTreeHelper.GetDpi(this);
+        if (dialogue is DialogueBox box)
+        {
+            int x = bounds.X + (int)(bounds.Width * (box.Right + 6) / 720.0);
+            int y = bounds.Y + (int)(bounds.Height * (box.Label.Y + 13) / 405.0);
+            // Reserve space above the anchor. Opening or resizing the card must not move the button.
+            if (dialogueSpace.Children.Count == 0)
+            {
+                stack.Children.Remove(card);
+                dialogueSpace.Children.Add(card);
+                stack.Children.Insert(0, dialogueSpace);
+                card.VerticalAlignment = VerticalAlignment.Bottom;
+                card.Margin = new Thickness(0, 0, 0, 7);
+            }
+            double center = x + question.Width * dpi.DpiScaleX / 2;
+            double width = Math.Min(265, (bounds.Width - 16) / dpi.DpiScaleX);
+            int left = Math.Clamp((int)Math.Round(center - width * dpi.DpiScaleX / 2),
+                bounds.Left + 6, bounds.Right - (int)Math.Ceiling(width * dpi.DpiScaleX) - 6);
+            double scale = Math.Min(1, (y - bounds.Top - 10) / (270 * dpi.DpiScaleY));
+            int top = Math.Max(bounds.Top + 6, y - (int)Math.Ceiling(350 * dpi.DpiScaleY));
+            dialogueSpace.Height = (y - top) / dpi.DpiScaleY;
+            dialogueSpace.Width = width;
+            question.Margin = new Thickness((x - left) / dpi.DpiScaleX, 0, 0, 0);
+            card.Width = width / scale;
+            card.LayoutTransform = new ScaleTransform(scale, scale);
+            cardScroll.MaxHeight = (dialogueSpace.Height - 8) / scale - 31;
+            Place(new System.Drawing.Point(left, top));
+            return;
+        }
+        if (dialogueSpace.Children.Count != 0)
+        {
+            CloseCard();
+            stack.Children.Remove(dialogueSpace);
+            dialogueSpace.Children.Remove(card);
+            stack.Children.Add(card);
+            card.VerticalAlignment = VerticalAlignment.Stretch;
+        }
+        stack.Orientation = Orientation.Vertical;
+        question.Margin = new Thickness(0);
+        card.Margin = new Thickness(0, 5, 3, 3);
+        card.LayoutTransform = Transform.Identity;
         double availableWidth = bounds.Width * 0.52 / dpi.DpiScaleX;
         double availableHeight = bounds.Height * 0.51 / dpi.DpiScaleY;
         if (availableWidth < 185 || availableHeight < 130)
@@ -362,9 +474,15 @@ sealed class RecipeOverlay : Window
         card.Width = Math.Min(280, availableWidth - 6);
         cardScroll.MaxHeight = Math.Min(190, availableHeight - 80);
         var position = new System.Drawing.Point(bounds.X + (int)(bounds.Width * 0.35), bounds.Y + (int)(bounds.Height * 0.15));
+        Place(position);
+    }
+
+    private void Place(System.Drawing.Point position)
+    {
         if (position != lastPosition)
         {
             GameWindow.PlaceOverlay(handle, position.X, position.Y);
+            Log?.Record($"Overlay position x={position.X} y={position.Y} DPI={VisualTreeHelper.GetDpi(this).PixelsPerInchX:F0}");
             lastPosition = position;
         }
         Opacity = 1;

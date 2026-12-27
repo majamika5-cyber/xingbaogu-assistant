@@ -17,7 +17,7 @@ enum CloseChoice { Cancel, Tray, Exit }
 sealed partial class LauncherWindow : Window
 {
     private readonly ComboBox windows = new() { MaxWidth = 500, MaxDropDownHeight = 240, HorizontalAlignment = HorizontalAlignment.Stretch };
-    private readonly TextBlock status = Theme.Text("待命 · 选择烹饪开始识别", 13, Theme.Muted);
+    private readonly TextBlock status = Theme.Text("待命 · 选择游戏窗口开始识别", 13, Theme.Muted);
     private readonly DesktopSettings settings;
     private readonly CookingDiagnostics diagnostics;
     private readonly RecipeBook book;
@@ -87,11 +87,17 @@ sealed partial class LauncherWindow : Window
         tabs.Template = Parse<ControlTemplate>(TabLayout);
         tabs.ItemContainerStyle = Parse<Style>(TabItemStyle);
 
-        AddTab(tabs, "烹饪助手", "M2 2 H13 V13 H2 Z M2 6 H13 M6 6 V13", CreateModules(start, stop, () => tabs.SelectedIndex = 1));
+        AddTab(tabs, "识别助手", "M2 7 L8 2 L14 7 V14 H10 V9 H6 V14 H2 Z", CreateModules(start, stop, () => tabs.SelectedIndex = 1, () => tabs.SelectedIndex = 2));
         gallery = new RecipeGallery(book, OpenRecipe, SetStatus, () => ShowRecipeEditor(null), ShowRecipeChanges);
         AddTab(tabs, "菜谱查询", "M3 2 H12 V14 H3 Z M6 5 H10 M6 8 H10 M6 11 H9", gallery);
+        AddTab(tabs, "友邻喜好", "M8 14 L2 8 C-2 2 5 0 8 5 C11 0 18 2 14 8 Z", CreateNeighbors());
         AddTab(tabs, "使用教学", "M3 2 H12 V14 H3 Z M6 6 Q6 4 8 4 Q10 4 10 6 Q10 7 8 8 V9 M8 11 V11.5", CreateTutorial(() => tabs.SelectedIndex = 0));
         AddTab(tabs, "设置", "M2 4 H14 M2 8 H14 M2 12 H14 M5 2 V6 M10 6 V10 M6 10 V14", CreatePreferences());
+        tabs.SelectionChanged += (_, args) =>
+        {
+            if (args.OriginalSource == tabs && tabs.SelectedItem is TabItem tab)
+                diagnostics.Record($"Tab index={tabs.SelectedIndex}");
+        };
         layout.Children.Add(tabs);
         Content = layout;
     }
@@ -162,11 +168,11 @@ sealed partial class LauncherWindow : Window
 
         var titleRow = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
         titleRow.Children.Add(new Image { Source = art.Image, Width = 30, Height = 30, Margin = new Thickness(0, 0, 9, 0) });
-        var title = Theme.Text("杏鲍菇助手", 16, Theme.HeaderInk, true);
+        var title = Theme.Text("杏鲍菇助手", 16, Theme.Ink, true);
         title.VerticalAlignment = VerticalAlignment.Center;
         titleRow.Children.Add(title);
         row.Children.Add(titleRow);
-        return new Border { Height = HeaderHeight, Background = Theme.Navy, Child = row };
+        return new Border { Height = HeaderHeight, Background = Theme.Sidebar, Child = row };
     }
 
     private static Button WindowButton(string label, string icon, Action action, bool isClose = false)
@@ -177,10 +183,10 @@ sealed partial class LauncherWindow : Window
         button.Padding = new Thickness(0);
         button.Content = new System.Windows.Shapes.Path
         {
-            Data = Geometry.Parse(icon), Stroke = Theme.HeaderInk, StrokeThickness = 1.25,
+            Data = Geometry.Parse(icon), Stroke = Theme.Ink, StrokeThickness = 1.25,
             StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round
         };
-        var hover = Theme.Brush(isClose ? "#A53E49" : "#3B5369");
+        var hover = Theme.Brush(isClose ? "#E69494" : "#A3CFC2");
         button.MouseEnter += (_, _) => { button.Background = hover; button.Opacity = 1; };
         button.MouseLeave += (_, _) => button.Background = Brushes.Transparent;
         SetWindowButtonLabel(button, label);
@@ -197,7 +203,7 @@ sealed partial class LauncherWindow : Window
     {
         try { settings.Save(); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
-        { SetStatus("无法保存设置，本次改动仍然生效。"); }
+        { diagnostics.Record($"Settings save failed {CookingDiagnostics.ErrorCode(error)}"); SetStatus("无法保存设置，本次改动仍然生效。"); }
     }
 
     public void SaveWindowSize()
@@ -245,9 +251,10 @@ sealed partial class LauncherWindow : Window
     {
         var previous = (windows.SelectedItem as WindowChoice)?.Handle;
         var choices = GameWindow.List().Prepend(new WindowChoice(0, "不选择窗口")).ToArray();
+        diagnostics.Record($"Window refresh, available={choices.Length - 1} gameTitleFound={choices.Any(c => GameWindow.IsGameTitle(c.Title))}");
         windows.ItemsSource = choices;
         windows.SelectedItem = choices.FirstOrDefault(choice => choice.Handle == previous)
-            ?? choices.FirstOrDefault(choice => choice.Title.Contains("星布谷地") || choice.Title.Contains("Petit Planet", StringComparison.OrdinalIgnoreCase))
+            ?? choices.FirstOrDefault(choice => GameWindow.IsGameTitle(choice.Title))
             ?? choices[0];
     }
 

@@ -31,6 +31,7 @@ sealed record RecipeMatch(Recipe? Selected, Recipe[] Candidates, bool IsExact = 
 
 sealed partial class RecipeBook
 {
+    internal CookingDiagnostics? Log { get; set; }
     public string FilePath { get; } = Path.Combine(AppContext.BaseDirectory, "recipes.json");
     public Recipe[] Entries { get; private set; } = [];
     private Recipe[] builtIn = [];

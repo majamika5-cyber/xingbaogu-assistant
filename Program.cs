@@ -27,10 +27,18 @@ static class Program
             return 0;
         }
 
+        using var log = new CookingDiagnostics();
+        log.Begin(Path.Combine(AppContext.BaseDirectory, "Diagnostics"));
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (e.ExceptionObject is Exception ex) log.Crash(ex); };
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.DispatcherUnhandledException += (_, e) => log.Crash(e.Exception);
         var settings = DesktopSettings.Load();
-        using var assistant = new Assistant(settings);
+        using var assistant = new Assistant(settings, log);
         assistant.ShowLauncher();
+        var pulse = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        pulse.Tick += (_, _) => log.Pulse();
+        log.Pulse();
+        pulse.Start();
         return application.Run();
     }
 
@@ -72,12 +80,13 @@ static class Program
 sealed class Assistant : IDisposable
 {
     private readonly RecipeBook book = new();
-    private readonly CookingDiagnostics diagnostics = new();
+    private readonly CookingDiagnostics diagnostics;
     private DateTime nextVisionLog;
     private readonly TrayArt art = new();
     private readonly Forms.NotifyIcon tray;
     private readonly Forms.ToolStripMenuItem stopAction;
     private readonly LauncherWindow launcher;
+    private readonly OrderHints orders = new();
     private readonly RecipeOverlay overlay = new();
     private readonly TitleReader reader = new();
     private readonly DispatcherTimer timer;
@@ -85,6 +94,11 @@ sealed class Assistant : IDisposable
     private readonly CookingPageTracker cookPages = new();
     private readonly RecipeTitleTracker recipeTitles = new();
     private bool reading;
+    private int conversation;
+    private DateTime nextNameCheck;
+    private Neighbor? speaker;
+    private bool choseSpeaker;
+    private int missedNames;
     private bool stopped;
     private byte[]? lastReadTitle;
     private int titleReadAttempts;
@@ -92,11 +106,15 @@ sealed class Assistant : IDisposable
     private string currentTitle = "";
     private string? readError;
 
-    public Assistant(DesktopSettings settings)
+    public Assistant(DesktopSettings settings, CookingDiagnostics log)
     {
+        diagnostics = log;
+        overlay.Log = log;
+        book.Log = log;
         book.Reload();
+        diagnostics.Record($"recipes={book.Entries.Length} edits={book.Changes.Length} loadError={book.Error != null} neighbors={Neighbor.All.Length} monitors={Forms.Screen.AllScreens.Length} theme={settings.Appearance}");
         launcher = new LauncherWindow(book, art, Start, Stop, settings, diagnostics);
-        diagnostics.Record("助手启动");
+        diagnostics.Record("App ready");
         launcher.Closing += (_, eventArgs) =>
         {
             if (stopped)
@@ -144,27 +162,29 @@ sealed class Assistant : IDisposable
     {
         if (!GameWindow.IsWindow(window.Handle))
         {
-            diagnostics.Record("启动失败：所选窗口已关闭");
+            diagnostics.Record("Start failed: window closed");
             launcher.SetStatus("游戏窗口已关闭，请刷新后重新选择。");
             return;
         }
         ResetView();
         target = window.Handle;
         nextVisionLog = DateTime.MinValue;
-        diagnostics.State("开始烹饪识别");
+        diagnostics.Record($"selectedGameTitle={GameWindow.IsGameTitle(window.Title)}");
+        diagnostics.Count("Starts");
+        diagnostics.State("Recognition started");
         stopAction.Enabled = true;
-        tray.Text = "杏鲍菇助手 · 烹饪识别";
+        tray.Text = "杏鲍菇助手 · 画面识别";
         book.Reload();
         launcher.SaveWindowSize();
         launcher.WindowState = WindowState.Minimized;
         GameWindow.SetForegroundWindow(target);
-        launcher.SetStatus("烹饪识别已开启 · 切回游戏后开始");
+        launcher.SetStatus("画面识别已开启 · 切回游戏后开始");
         timer.Start();
     }
 
     private void Stop()
     {
-        diagnostics.State("停止识别");
+        diagnostics.State("Recognition stopped");
         timer.Stop();
         target = 0;
         ResetView();
@@ -172,7 +192,7 @@ sealed class Assistant : IDisposable
             reader.Dispose();
         stopAction.Enabled = false;
         tray.Text = "杏鲍菇助手 · 待命";
-        launcher.SetStatus("待命 · 选择烹饪开始识别");
+        launcher.SetStatus("待命 · 选择游戏窗口开始识别");
     }
 
     private void ResetView()
@@ -184,7 +204,15 @@ sealed class Assistant : IDisposable
     private void ChangePage()
     {
         if (overlay.IsVisible)
-            diagnostics.State("问号覆盖层已隐藏", "overlay");
+            diagnostics.State("Overlay hidden", "overlay");
+        if (cookPages.ActivePage != CookingPage.Other) diagnostics.Count("StablePages");
+        if (speaker != null || missedNames > 0) diagnostics.State("Dialogue ended", "neighbor");
+        orders.Clear();
+        conversation++;
+        nextNameCheck = DateTime.MinValue;
+        speaker = null;
+        choseSpeaker = false;
+        missedNames = 0;
         overlay.Clear();
         recipeTitles.Reset();
         lastReadTitle = null;
@@ -196,13 +224,18 @@ sealed class Assistant : IDisposable
             overlay.UpdateFreeMenu(book.Entries.Where(recipe => recipe.Mode == "自由烹饪"), book.Error);
             launcher.SetStatus("已识别 · 自由烹饪");
         }
+        else if (cookPages.ActivePage == CookingPage.Dialogue)
+        {
+            launcher.SetStatus("已识别 · 友邻对话");
+            overlay.UpdateNeighbor(null, ChooseSpeaker);
+        }
         else if (cookPages.ActivePage == CookingPage.Recipe)
         {
             launcher.SetStatus("已识别 · 菜谱制作页");
         }
         else
         {
-            launcher.SetStatus("烹饪识别已开启 · 等待进入制作页或自由烹饪");
+            launcher.SetStatus("等待进入烹饪页、星订单或友邻对话");
         }
     }
 
@@ -211,15 +244,15 @@ sealed class Assistant : IDisposable
         if (!GameWindow.IsWindow(target))
         {
             Stop();
-            diagnostics.Record("目标窗口已关闭");
+            diagnostics.Record("Target closed");
             launcher.SetStatus("游戏窗口已关闭 · 刷新并重新选择窗口");
             return;
         }
 
         nint foreground = GameWindow.GetForegroundWindow();
-        if ((foreground != target && (foreground == 0 || foreground != overlay.Handle)) || GameWindow.IsIconic(target))
+        if ((foreground != target && (foreground == 0 || foreground != overlay.Handle && !orders.Owns(foreground))) || GameWindow.IsIconic(target))
         {
-            diagnostics.State(GameWindow.IsIconic(target) ? "目标窗口已最小化" : "目标窗口不在前台");
+            diagnostics.State(GameWindow.IsIconic(target) ? "Target minimized" : "Target in background");
             ResetView();
             return;
         }
@@ -230,7 +263,7 @@ sealed class Assistant : IDisposable
         if (bounds.Width < ScreenVision.Reference.Width || bounds.Height < ScreenVision.Reference.Height)
         {
             ResetView();
-            diagnostics.State($"窗口尺寸或比例不支持：{geometry}");
+            diagnostics.State($"Unsupported window geometry:{geometry}");
             launcher.SetStatus("游戏窗口太小。请放大窗口或切到无边框模式。");
             return;
         }
@@ -243,7 +276,9 @@ sealed class Assistant : IDisposable
             {
                 if (cookPages.Observe(CookingPage.Other))
                     ChangePage();
-                diagnostics.State($"捕获画面疑似黑屏：{geometry}");
+                orders.Clear();
+                diagnostics.Count("BlankFrames");
+                diagnostics.State($"Possible blank capture:{geometry}");
                 launcher.SetStatus("捕获画面疑似黑屏。可切换到无边框或窗口化后重试。");
                 return;
             }
@@ -252,16 +287,19 @@ sealed class Assistant : IDisposable
             using var cropped = viewport.Size == screen.Size ? null : ScreenVision.Normalize(screen, viewport);
             var overlayBounds = new Rectangle(bounds.X + viewport.X, bounds.Y + viewport.Y,
                 viewport.Width, viewport.Height);
-            bool recovered = diagnostics.State($"捕获成功：{geometry}，有效画面 {viewport.Width}×{viewport.Height}");
+            diagnostics.Count("Frames");
+            bool recovered = diagnostics.State($"Capture OK:{geometry}, viewport {viewport.Width}×{viewport.Height}");
             if (recovered && cookPages.ActivePage == CookingPage.Other)
-                launcher.SetStatus("烹饪识别已开启 · 等待进入制作页或自由烹饪");
+                launcher.SetStatus("等待进入烹饪页、星订单或友邻对话");
             await UpdateFromFrame(cropped ?? preview, overlayBounds, screen, viewport);
         }
         catch (Exception error) when (error is Win32Exception or System.Runtime.InteropServices.ExternalException or ArgumentException)
         {
             if (cookPages.Observe(CookingPage.Other))
                 ChangePage();
-            diagnostics.State($"捕获或显示失败：{geometry}，{error.GetType().Name} 0x{error.HResult:X8}");
+            orders.Clear();
+            diagnostics.Count("CaptureOrOverlayErrors");
+            diagnostics.State($"Capture or overlay failed:{geometry}, {CookingDiagnostics.ErrorCode(error)}");
             launcher.SetStatus("无法捕获选定窗口。可切换到无边框或窗口化后重试。");
         }
     }
@@ -269,19 +307,56 @@ sealed class Assistant : IDisposable
     private async Task UpdateFromFrame(Bitmap frame, Rectangle bounds, Image fullResolution, Rectangle viewport)
     {
         var page = ScreenVision.Detect(frame, out var clues, out Point offset);
+        var slots = OrderSlot.Locate(frame,viewport.Size);
+        if (slots.Count>0 || orders.Active)
+            orders.Observe(slots,frame,bounds,book,diagnostics);
+        var dialogue = DialogueBox.Locate(frame, out var evidence);
+        if (dialogue.HasValue)
+            page = CookingPage.Dialogue;
+        if (orders.Active) page=CookingPage.StarOrders;
+        diagnostics.Count(page.ToString());
         bool changed = cookPages.Observe(page);
         if (changed)
+        {
             ChangePage();
+            if (page==CookingPage.StarOrders)
+            {
+                orders.Observe(slots,frame,bounds,book,diagnostics);
+                launcher.SetStatus("已识别 · 星订单");
+            }
+        }
         if (changed || DateTime.UtcNow >= nextVisionLog)
         {
-            diagnostics.Record($"画面判定 {page}，稳定页面 {cookPages.ActivePage}，线索（标题条、底板、食材槽、自由页）{clues}，偏移 {offset.X},{offset.Y}");
+            diagnostics.Record($"Detected {page}, stable {cookPages.ActivePage}, scores(ribbon,panel,slots,free){clues}, offset {offset.X},{offset.Y}, dialogue {evidence}, order titles={slots.Count} visible={orders.Visible}");
             nextVisionLog = DateTime.UtcNow.AddSeconds(5);
         }
         if (page == CookingPage.Other || page != cookPages.ActivePage)
             return;
 
+        if (page==CookingPage.StarOrders)
+        {
+            if (reading) return;
+            reading=true;
+            try { await orders.Read((Bitmap)fullResolution,viewport,book,reader,diagnostics); }
+            catch(Exception e) when(e is InvalidOperationException or TimeoutException or IOException or Win32Exception or FormatException)
+            {
+                diagnostics.Count("OcrErrors");
+                diagnostics.State($"Order OCR failed: {CookingDiagnostics.ErrorCode(e)}","orders");
+            }
+            finally { reading=false; if(target==0) reader.Dispose(); }
+            return;
+        }
+
+        if (page == CookingPage.Dialogue && dialogue is DialogueBox box)
+        {
+            overlay.Display(bounds, box);
+            LogOverlay(page);
+            await ReadSpeaker(box, (Bitmap)fullResolution, viewport);
+            return;
+        }
+
         overlay.Display(bounds);
-        diagnostics.State(overlay.IsVisible ? $"问号覆盖层已显示：{page}" : "问号覆盖层无法显示：可用空间不足", "overlay");
+        LogOverlay(page);
         if (page == CookingPage.FreeCooking)
             return;
 
@@ -304,6 +379,7 @@ sealed class Assistant : IDisposable
         lastReadTitle = activeTitle;
         titleReadAttempts++;
         lastReadAt = DateTime.UtcNow;
+        var watch = System.Diagnostics.Stopwatch.StartNew();
         try
         {
             string? knownTitle = ScreenVision.MatchKnownTitle(activeTitle);
@@ -316,10 +392,11 @@ sealed class Assistant : IDisposable
                 RecipeMatch result = book.Match(title);
                 if (result.Candidates.Length == 0 && !result.IsExact && titleReadAttempts == 1)
                     lastReadTitle = null;
-                string outcome = result.IsExact ? "菜名精确匹配"
-                    : result.Candidates.Length > 0 ? "菜名有相近候选"
-                    : title.Length == 0 ? "菜名未读出" : "菜名无匹配";
-                diagnostics.Record(outcome);
+                string outcome = result.IsExact ? "ExactRecipe"
+                    : result.Candidates.Length > 0 ? "SimilarRecipes"
+                    : title.Length == 0 ? "EmptyTitle" : "NoMatch";
+                diagnostics.Count(outcome);
+                diagnostics.Record($"{outcome} source={(knownTitle is null ? "OCR" : "template")} chars={title.Length} candidates={result.Candidates.Length} index={Array.IndexOf(book.Entries, result.Selected)} attempt={titleReadAttempts} elapsed={watch.ElapsedMilliseconds}ms");
                 readError = title.Length == 0 ? "未识别到菜名。" : null;
                 UpdateCard();
             }
@@ -330,10 +407,79 @@ sealed class Assistant : IDisposable
             {
                 if (titleReadAttempts == 1 && error is (TimeoutException or IOException or Win32Exception))
                     lastReadTitle = null;
-                diagnostics.Record($"菜名读取失败：{error.GetType().Name}");
+                diagnostics.Count("OcrErrors");
+                diagnostics.Record($"Recipe OCR failed:{CookingDiagnostics.ErrorCode(error)}");
                 readError = error is InvalidOperationException ? error.Message : "读取菜名失败，请查看游戏窗口。";
                 UpdateCard();
             }
+        }
+        finally
+        {
+            reading = false;
+            if (target == 0)
+                reader.Dispose();
+        }
+    }
+
+    private void LogOverlay(CookingPage page)
+    {
+        if (diagnostics.State(overlay.IsVisible ? $"Overlay requested {page}" : "Overlay unavailable: insufficient space", "overlay") && overlay.IsVisible)
+            diagnostics.Count("OverlayRequests");
+    }
+
+    private void ChooseSpeaker(Neighbor person)
+    {
+        diagnostics.Record($"Manual neighbor {Array.IndexOf(Neighbor.All, speaker)} -> {Array.IndexOf(Neighbor.All, person)}");
+        choseSpeaker = true;
+        speaker = person;
+        overlay.UpdateNeighbor(person, ChooseSpeaker);
+    }
+
+    private async Task ReadSpeaker(DialogueBox box, Bitmap screen, Rectangle viewport)
+    {
+        if (reading || choseSpeaker || DateTime.UtcNow < nextNameCheck)
+            return;
+        int active = conversation;
+        reading = true;
+        nextNameCheck = DateTime.UtcNow.AddSeconds(1);
+        try
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            string text = await reader.ReadAsync(box.NameImage(screen, viewport));
+            var found = Neighbor.Identify(text);
+            bool retry = found is null;
+            if (active != conversation || choseSpeaker)
+                return;
+            if (found is null)
+            {
+                int shift = missedNames % 2 == 0 ? 1 : -1;
+                text = await reader.ReadAsync(box.NameImage(screen, viewport, shift));
+                found = Neighbor.Identify(text);
+                if (active != conversation || choseSpeaker)
+                    return;
+            }
+            diagnostics.Count(found is null ? "NeighborMiss" : "NeighborMatch");
+            if (diagnostics.State($"NeighborIndex={Array.IndexOf(Neighbor.All, found)} chars={text.Length} retry={retry}", "neighbor"))
+                diagnostics.Record($"label={box.Label} elapsed={watch.ElapsedMilliseconds}ms");
+            if (found is null && ++missedNames < 2)
+                return;
+            if (found is not null)
+                missedNames = 0;
+
+            if (speaker == found)
+                return;
+            speaker = found;
+            overlay.UpdateNeighbor(found, ChooseSpeaker);
+        }
+        catch (Exception error) when (error is InvalidOperationException or TimeoutException or IOException or Win32Exception or FormatException)
+        {
+            if (active != conversation || choseSpeaker)
+                return;
+            diagnostics.Count("OcrErrors");
+            diagnostics.State($"Neighbor OCR failed:{CookingDiagnostics.ErrorCode(error)}", "neighbor");
+            nextNameCheck = DateTime.UtcNow.AddSeconds(8);
+            speaker = null;
+            overlay.UpdateNeighbor(null, ChooseSpeaker);
         }
         finally
         {

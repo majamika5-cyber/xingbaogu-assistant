@@ -157,10 +157,11 @@ sealed class RecipeEditor : Window
         try
         {
             book.SavePlayerRecipe(previous, recipe);
+            book.Log?.Record("Recipe saved");
             DialogResult = true;
         }
-        catch (InvalidOperationException problem) { error.Text = problem.Message; }
-        catch (Exception problem) when (problem is IOException or UnauthorizedAccessException) { error.Text = "保存失败，请检查发布目录是否可写。"; }
+        catch (InvalidOperationException problem) { book.Log?.Record("Recipe validation failed"); error.Text = problem.Message; }
+        catch (Exception problem) when (problem is IOException or UnauthorizedAccessException) { book.Log?.Record($"Recipe save failed {CookingDiagnostics.ErrorCode(problem)}"); error.Text = "保存失败，请检查发布目录是否可写。"; }
     }
 
     private static string? EmptyToNull(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();

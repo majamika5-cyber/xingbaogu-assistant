@@ -6,9 +6,9 @@ sealed partial class LauncherWindow
         <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="{x:Type TabControl}">
             <DockPanel KeyboardNavigation.TabNavigation="Local">
-                <Border DockPanel.Dock="Left" Width="156"
+                <Border DockPanel.Dock="Left" Width="162"
                         Background="{DynamicResource Sidebar}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
-                    <StackPanel IsItemsHost="True" Margin="9,14,9,10" KeyboardNavigation.TabNavigation="Once"/>
+                    <StackPanel IsItemsHost="True" Margin="12,20,12,10" KeyboardNavigation.TabNavigation="Once"/>
                 </Border>
                 <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
             </DockPanel>
@@ -25,7 +25,7 @@ sealed partial class LauncherWindow
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type TabItem}">
-                        <Border CornerRadius="9" Padding="13,11" Background="{TemplateBinding Background}">
+                        <Border CornerRadius="12" Padding="15,13" Background="{TemplateBinding Background}">
                             <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/>
                         </Border>
                     </ControlTemplate>
@@ -98,4 +98,3 @@ sealed partial class LauncherWindow
         </Style>
         """;
 }
-
