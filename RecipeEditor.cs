@@ -61,11 +61,11 @@ sealed class RecipeEditor : Window
         var form = new StackPanel { Margin = new Thickness(20, 12, 20, 4) };
         name = Input(previous?.Name);
         form.Children.Add(Field("菜名", name));
-        cookware = Picker(previous?.Cookware, ["", "煮锅", "烤箱", "榨汁机"]);
-        category = Picker(previous?.Category, ["", "炒菜", "炖菜", "烧烤", "汤羹", "甜点", "饮品", "炸物", "主食", "奇迹盛宴"]);
+        cookware = Picker(previous?.Cookware, ["", "煮锅", "烤箱", "榨汁机", "通用"]);
+        category = Picker(previous?.Category, ["", "炒菜", "炖菜", "烧烤", "汤羹", "甜点", "饮品", "炸物", "主食", "奇迹盛宴", "神秘菜肴"]);
         form.Children.Add(Pair(Field("厨具", cookware), Field("类别", category)));
         quality = Picker(previous?.Quality ?? "待确认", ["任意品质", "紫色", "金色", "待确认", "不适用"]);
-        mode = Picker(previous?.Mode ?? "列表", ["列表", "自由烹饪", "特殊获取", "待确认"]);
+        mode = Picker(previous?.Mode ?? "列表", ["列表", "自由烹饪", "特殊获取", "待确认", "旧版待核实"]);
         form.Children.Add(Pair(Field("品质", quality), Field("烹饪方式", mode)));
 
         var ingredientHeader = new DockPanel { Margin = new Thickness(0, 5, 0, 6) };
@@ -226,4 +226,3 @@ static class RecipeDialog
         BorderBrush = Theme.Line, BorderThickness = new Thickness(1), Child = content
     };
 }
-

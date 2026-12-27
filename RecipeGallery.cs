@@ -144,7 +144,7 @@ sealed class RecipeGallery : DockPanel
         toolbar.Children.Add(search);
 
         var filters = new WrapPanel { Margin = new Thickness(0, 0, 0, 9) };
-        foreach (var label in new[] { "全部", "煮锅", "烤箱", "榨汁机", "自由烹饪" })
+        foreach (var label in new[] { "全部", "煮锅", "烤箱", "榨汁机", "自由烹饪", "特殊获取", "旧版待核实" })
             filters.Children.Add(FilterButton(label));
         toolbar.Children.Add(filters);
         resultCount.Margin = new Thickness(0, 1, 0, 9);
@@ -262,7 +262,7 @@ sealed class RecipeGallery : DockPanel
     private bool MatchesFilter(Recipe recipe) => filter switch
     {
         "全部" => true,
-        "自由烹饪" => recipe.Mode == filter,
+        "自由烹饪" or "特殊获取" or "旧版待核实" => recipe.Mode == filter,
         _ => recipe.Cookware == filter
     };
 
@@ -330,7 +330,7 @@ sealed class RecipeGallery : DockPanel
         preview.TextTrimming = TextTrimming.CharacterEllipsis;
         preview.Margin = new Thickness(0, 4, 0, 0);
         content.Children.Add(preview);
-        var cookware = Theme.Text(recipe.Cookware ?? "特殊获取", 12, Theme.Muted);
+        var cookware = Theme.Text(recipe.Mode == "旧版待核实" ? recipe.Mode : recipe.Cookware ?? "特殊获取", 12, Theme.Muted);
         cookware.Margin = new Thickness(0, 8, 0, 0);
         content.Children.Add(cookware);
         button.Content = content;
@@ -354,6 +354,3 @@ sealed class RecipeGallery : DockPanel
         };
     }
 }
-
-
-

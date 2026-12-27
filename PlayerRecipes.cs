@@ -54,13 +54,22 @@ sealed partial class RecipeBook
 
     private void MergeEntries()
     {
-        var replacements = Changes.Where(change => change.OriginalName is not null)
-            .ToDictionary(change => CleanName(change.OriginalName), change => change.Recipe);
-        var existing = builtIn.Select(recipe => CleanName(recipe.Name)).ToHashSet();
-        Entries = builtIn.Select(recipe => replacements.TryGetValue(CleanName(recipe.Name), out var replacement) ? replacement : recipe)
-            .Concat(Changes.Where(change => change.OriginalName is null || !existing.Contains(CleanName(change.OriginalName)))
-                .Select(change => change.Recipe))
-            .ToArray();
+        // A new catalog may promote an alias or add a dish already created by the player.
+        for (int i = 0; i < Changes.Length; i++)
+        {
+            var change = Changes[i];
+            var original = builtIn.FirstOrDefault(entry => Names(entry).Contains(CleanName(change.OriginalName)));
+            if (original is null || Names(change.Recipe).Contains(CleanName(original.Name)) ||
+                Changes.Any(item => Names(item.Recipe).Contains(CleanName(original.Name))))
+                continue;
+
+            var aliases = (change.Recipe.Aliases ?? []).Append(original.Name).ToArray();
+            Changes[i] = change with { Recipe = change.Recipe with { Aliases = aliases } };
+        }
+        var reserved = Changes.SelectMany(item => Names(item.Recipe).Append(CleanName(item.OriginalName)))
+            .Where(name => name.Length > 0).ToHashSet();
+        var available = builtIn.Where(recipe => !Names(recipe).Any(reserved.Contains));
+        Entries = available.Concat(Changes.Select(change => change.Recipe)).ToArray();
     }
 
     public void SavePlayerRecipe(Recipe? previous, Recipe recipe)
@@ -78,7 +87,8 @@ sealed partial class RecipeBook
         var names = Names(recipe).Where(name => name.Length > 0).ToHashSet();
         // Reserve original names and aliases so a later restore can still resolve them.
         var conflict = Entries.Where(entry => !ReferenceEquals(entry, previous))
-            .Concat(builtIn.Where(entry => CleanName(entry.Name) != CleanName(original)))
+            .Concat(builtIn.Where(entry => !Names(entry).Contains(CleanName(original)) &&
+                (previous is null || !Names(entry).Intersect(Names(previous)).Any())))
             .FirstOrDefault(entry => Names(entry).Any(names.Contains));
         if (conflict is not null)
             throw new InvalidOperationException($"菜名或别名与「{conflict.Name}」重复。");
@@ -97,7 +107,7 @@ sealed partial class RecipeBook
             return;
         if (changed.OriginalName is string original)
         {
-            var restored = builtIn.FirstOrDefault(entry => CleanName(entry.Name) == CleanName(original));
+            var restored = builtIn.FirstOrDefault(entry => Names(entry).Contains(CleanName(original)));
             if (restored is not null)
             {
                 var reserved = Names(restored).Where(name => name.Length > 0).ToHashSet();
@@ -122,4 +132,3 @@ sealed partial class RecipeBook
         MergeEntries();
     }
 }
-

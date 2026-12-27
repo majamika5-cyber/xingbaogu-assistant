@@ -151,6 +151,33 @@ sealed partial class LauncherWindow
         card.Margin = new Thickness(0, 14, 0, 0);
         page.Children.Add(card);
         page.Children.Add(CreateVersionCard());
+        var catalog = new DockPanel();
+        var updateCatalog = Theme.Button("更新菜谱", async (sender, _) =>
+        {
+            var button = (Button)sender;
+            button.IsEnabled = false;
+            button.Content = "检查中…";
+            try
+            {
+                string result = await book.UpdateCatalogAsync();
+                gallery.RefreshRecipes();
+                SetStatus(result);
+            }
+            finally
+            {
+                button.Content = "更新菜谱";
+                button.IsEnabled = true;
+            }
+        }, Theme.Secondary);
+        DockPanel.SetDock(updateCatalog, Dock.Right);
+        catalog.Children.Add(updateCatalog);
+        var details = new StackPanel();
+        details.Children.Add(Theme.Text("菜谱库", 16, bold: true));
+        details.Children.Add(Theme.Text("从 GitHub 获取内置配方，优先使用你编辑的菜谱。", 13, Theme.Muted));
+        catalog.Children.Add(details);
+        var catalogCard = Card(catalog);
+        catalogCard.Margin = new Thickness(0, 12, 0, 0);
+        page.Children.Add(catalogCard);
         page.Children.Add(CreateDiagnosticsCard());
         return Page(page);
     }
@@ -398,7 +425,7 @@ sealed partial class LauncherWindow
                 });
             }
         }
-        else if (recipe.Category != "奇迹盛宴")
+        else if (recipe.Category is not ("奇迹盛宴" or "神秘菜肴"))
             detail.Children.Add(Theme.Text("食材配方尚未录入。", 14, Theme.Muted));
 
         if (!string.IsNullOrWhiteSpace(recipe.Note))

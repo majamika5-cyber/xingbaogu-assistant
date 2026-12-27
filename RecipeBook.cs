@@ -17,7 +17,7 @@ sealed record Recipe(string Name, string? Cookware, string? Mode, Ingredient[]? 
             lines.Add($"厨具 · {Cookware}");
         if (Ingredients is { Length: > 0 })
             lines.AddRange(Ingredients.Select(item => $"{item.Name}  {item.Amount}  {item.Requirement}".Trim()));
-        else if (Category != "奇迹盛宴")
+        else if (Category is not ("奇迹盛宴" or "神秘菜肴"))
             lines.Add("食材配方尚未录入。");
         if (Quality is not null && Quality != "不适用" && Note?.StartsWith("品质要求：", StringComparison.Ordinal) != true)
             lines.Add($"品质 · {Quality}");
@@ -77,7 +77,7 @@ sealed partial class RecipeBook
         if (clean.Length is < 2 or > 40)
             return new(null, []);
 
-        var closest = Entries.Select(recipe => (Recipe: recipe, Score: Names(recipe).Max(name => Similarity(clean, name))))
+        var closest = Entries.Where(recipe => recipe.Mode != "旧版待核实").Select(recipe => (Recipe: recipe, Score: Names(recipe).Max(name => Similarity(clean, name))))
             .Where(item => item.Score >= 0.66)
             .OrderByDescending(item => item.Score)
             .ThenBy(item => item.Recipe.Name, StringComparer.Ordinal)
@@ -130,8 +130,3 @@ sealed partial class RecipeBook
     public static string CleanName(string? title) =>
         new string((title ?? "").Normalize(NormalizationForm.FormKC).Where(char.IsLetterOrDigit).ToArray());
 }
-
-
-
-
-
