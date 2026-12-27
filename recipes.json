@@ -2,41 +2,38 @@
   {
     "name": "炒鲜蔬",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炒菜",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "蔬菜",
+        "name": "蔬菜类",
         "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 40 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "炒蟹贝",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炒菜",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "海胆",
+        "name": "蟹类",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "蟹类",
+        "name": "贝类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 45 力气",
     "aliases": [
       "刺锅海胆蟹"
     ]
@@ -44,14 +41,14 @@
   {
     "name": "梦幻海岸虾鱼筵",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炒菜",
     "quality": "金色",
     "ingredients": [
       {
         "name": "虾类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       },
       {
         "name": "鱼类",
@@ -69,20 +66,20 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 轻盈潜行 三阶 60秒",
+    "aliases": []
   },
   {
     "name": "刺锅海胆蒸蛋",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炒菜",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "海胆",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "蟹类",
@@ -95,52 +92,54 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 轻盈潜行 一阶 25秒",
+    "aliases": []
   },
   {
     "name": "满满大烩菜",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炒菜",
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "蔬菜（玉米、蘑菇或其他蔬菜）",
+        "name": "蘑菇",
         "amount": "×1",
-        "requirement": "紫色品质"
+        "requirement": null
       },
       {
-        "name": "谷物",
+        "name": "玉米",
+        "amount": "×1",
+        "requirement": "紫色"
+      },
+      {
+        "name": "蔬菜类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含紫色品质蔬菜。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "汤汁番茄鱼",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炒菜",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水果 或 番茄",
+        "name": "番茄",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "鱼类",
+        "name": "淡水鱼",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 45 力气",
     "aliases": [
       "汤汁果香鱼"
     ]
@@ -148,19 +147,19 @@
   {
     "name": "梦幻锦绣香蔬宴",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炒菜",
     "quality": "金色",
     "ingredients": [
       {
-        "name": "竹子",
+        "name": "竹笋",
         "amount": "×1",
         "requirement": null
       },
       {
         "name": "蔬菜类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       },
       {
         "name": "鲜花",
@@ -168,15 +167,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 140 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
   },
   {
     "name": "地三鲜",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "炒菜",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "土豆",
@@ -186,7 +185,7 @@
       {
         "name": "茄子",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "辣椒",
@@ -194,18 +193,18 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。\n秘制·鹤玉\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "鹤玉友邻事件获得\n秘制 · 恢复 80 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "鲜果叻沙海鲜",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炒菜",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
@@ -215,15 +214,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 45 力气",
+    "aliases": []
   },
   {
     "name": "蒸海鲜",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炖菜",
-    "quality": "紫色",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "海鲜",
@@ -231,21 +230,20 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：其中至少 1 份为紫色品质海鲜。\n新旧资料的品质标记有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 45 力气",
+    "aliases": []
   },
   {
     "name": "鲜风龙虾锅",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炖菜",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "龙虾",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "淡水鱼",
@@ -263,60 +261,62 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 120 力气\n概率效果 · 钓鱼之力 二阶 40秒",
+    "aliases": []
   },
   {
     "name": "果香鱼壶",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炖菜",
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
       {
         "name": "鱼类",
         "amount": "×1",
-        "requirement": "紫色及以上品质"
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：必须用紫色及以上品质鱼类。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 70 力气\n概率效果 · 钓鱼之力 一阶 25秒",
+    "aliases": []
   },
   {
     "name": "梦幻双色升鱼筵",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炖菜",
     "quality": "金色",
     "ingredients": [
       {
-        "name": "鱼类",
+        "name": "淡水鱼",
         "amount": "×1",
-        "requirement": "金色品质"
+        "requirement": "金色"
       },
       {
-        "name": "蔬菜",
+        "name": "绿色蔬菜",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "红色蔬菜",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含金色品质鱼类。\n新文档建议可加绿色或红色蔬菜。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "宴客 · 恢复 140 力气\n概率效果 · 钓鱼之力 三阶 60秒",
     "aliases": [
       "升鱼筵"
     ]
   },
   {
     "name": "梦幻海贝海鲜烩",
-    "cookware": "煮锅",
-    "mode": "待确认",
+    "cookware": "烤箱",
+    "mode": "列表",
     "category": "炖菜",
     "quality": "金色",
     "ingredients": [
@@ -338,18 +338,18 @@
       {
         "name": "贝类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 轻盈潜行 三阶 60秒",
+    "aliases": []
   },
   {
     "name": "冬虫夏草煲",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "炖菜",
-    "quality": "金色",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "蘑菇",
@@ -357,29 +357,33 @@
         "requirement": null
       },
       {
-        "name": "竹子（竹笋）",
+        "name": "竹笋",
         "amount": "×1",
         "requirement": null
+      },
+      {
+        "name": "蔬菜类",
+        "amount": "×1",
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：必须用金色品质蘑菇或金品质竹笋。\n秘制·多杰朗\n需先解锁对应秘制菜谱。\n新旧资料的食材或用量有差异；新旧资料的品质标记有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "多杰朗友邻事件获得\n秘制 · 恢复 80 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "番笋红宋汤",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炖菜",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "番茄",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
-        "name": "竹子",
+        "name": "竹笋",
         "amount": "×1",
         "requirement": null
       },
@@ -389,8 +393,8 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "家常什锦砂锅",
@@ -400,19 +404,13 @@
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "素菜",
-        "amount": "×1",
-        "requirement": null
-      },
-      {
-        "name": "荤菜",
-        "amount": "×1",
+        "name": "素菜或荤菜",
+        "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 30 力气",
+    "aliases": []
   },
   {
     "name": "珍稀什锦砂锅",
@@ -422,19 +420,18 @@
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "素菜 或 荤菜",
+        "name": "素菜或荤菜",
         "amount": "×1",
-        "requirement": "紫色品质"
+        "requirement": "紫色"
       },
       {
-        "name": "素菜 或 荤菜",
+        "name": "素菜或荤菜",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质食材。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 50 力气\n概率效果 · 钓鱼之力 一阶 25秒",
+    "aliases": []
   },
   {
     "name": "梦幻什锦砂锅",
@@ -444,19 +441,17 @@
     "quality": "金色",
     "ingredients": [
       {
-        "name": "素菜 或 荤菜",
+        "name": "素菜或荤菜",
         "amount": "×1",
-        "requirement": "金色品质"
+        "requirement": "金色"
       },
       {
-        "name": "素菜 或 荤菜",
+        "name": "素菜或荤菜",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含金色品质食材。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 110 力气\n概率效果 · 轻盈潜行 二阶 40秒",
     "aliases": [
       "奇迹什锦砂锅"
     ]
@@ -464,35 +459,35 @@
   {
     "name": "卡拉红汁炖肉",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "炖菜",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "荤菜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。\n秘制·哈佩诺\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "哈佩诺友邻事件获得\n秘制 · 恢复 90 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
   },
   {
     "name": "胡萝卜炖肉",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炖菜",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "胡萝卜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "肉",
@@ -500,15 +495,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 50 力气\n概率效果 · 大力敲伐 一阶 6次",
+    "aliases": []
   },
   {
     "name": "梦幻蒜辣蟹肉煲",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炖菜",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "大蒜",
@@ -528,21 +523,21 @@
       {
         "name": "蟹类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 190 力气\n概率效果 · 轻盈潜行 三阶 60秒",
+    "aliases": []
   },
   {
     "name": "辣龙虾过海",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炖菜",
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
@@ -554,45 +549,44 @@
       {
         "name": "龙虾",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 90 力气\n概率效果 · 轻盈潜行 二阶 40秒",
+    "aliases": []
   },
   {
     "name": "果酥烤鱼",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
-    "quality": "任意品质",
+    "quality": "紫色",
     "ingredients": [
       {
-        "name": "鱼",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "水果",
+        "name": "鱼类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：普通即可。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 70 力气\n概率效果 · 钓鱼之力 一阶 25秒",
+    "aliases": []
   },
   {
     "name": "炙鱼烤虾贝",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "海鱼",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "虾类",
@@ -605,34 +599,34 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 80 力气\n概率效果 · 钓鱼之力 一阶 25秒",
+    "aliases": []
   },
   {
     "name": "菠香煨鱼串",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "菠萝",
+        "name": "鱼类",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "鱼类",
+        "name": "菠萝",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 45 力气",
+    "aliases": []
   },
   {
     "name": "蔬风烤鱼",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
     "quality": "任意品质",
     "ingredients": [
@@ -642,50 +636,49 @@
         "requirement": null
       },
       {
-        "name": "蔬菜",
+        "name": "蔬菜类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 45 力气",
+    "aliases": []
   },
   {
     "name": "梦幻水果烤虾拼盘",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
     "quality": "金色",
     "ingredients": [
       {
+        "name": "水果类",
+        "amount": "×1",
+        "requirement": "金色"
+      },
+      {
         "name": "虾类",
         "amount": "×2",
         "requirement": null
-      },
-      {
-        "name": "水果",
-        "amount": "×1",
-        "requirement": null
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 140 力气\n概率效果 · 轻盈潜行 二阶 40秒",
+    "aliases": []
   },
   {
     "name": "海岸风情烤串",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "海鲜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
@@ -695,20 +688,20 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 轻盈潜行 一阶 25秒",
+    "aliases": []
   },
   {
     "name": "梦幻奇迹蒜龙虾",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
     "quality": "金色",
     "ingredients": [
       {
         "name": "龙虾",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       },
       {
         "name": "蔬菜类",
@@ -719,36 +712,31 @@
         "name": "大蒜",
         "amount": "×1",
         "requirement": null
-      },
-      {
-        "name": "贝类",
-        "amount": "×1",
-        "requirement": null
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 140 力气\n概率效果 · 轻盈潜行 三阶 60秒",
+    "aliases": []
   },
   {
     "name": "炽汁多果烤串",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 30 力气",
+    "aliases": []
   },
   {
     "name": "蘑菇果蔬烤串",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
     "quality": "任意品质",
     "ingredients": [
@@ -758,68 +746,77 @@
         "requirement": null
       },
       {
-        "name": "蔬菜",
+        "name": "蔬菜类",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可（可换紫蘑菇出紫成品）。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 40 力气",
+    "aliases": []
   },
   {
     "name": "时蔬烧烤派对",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "土豆",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "番茄",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "胡萝卜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "黄瓜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 100 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
   },
   {
     "name": "露营方便烤鱼",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "烧烤",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "鱼类",
-        "amount": "×2",
+        "amount": "×1",
+        "requirement": "紫色"
+      },
+      {
+        "name": "鱼类",
+        "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。\n秘制·萨飞里\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "萨飞里友邻事件获得\n秘制 · 恢复 90 力气\n概率效果 · 钓鱼之力 二阶 40秒",
+    "aliases": []
   },
   {
     "name": "梦幻蒜蓉海鲜咖",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "烧烤",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "龙虾",
@@ -839,11 +836,11 @@
       {
         "name": "大蒜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 轻盈潜行 三阶 60秒",
+    "aliases": []
   },
   {
     "name": "家常什锦烧烤",
@@ -853,13 +850,13 @@
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "素菜 或 荤菜",
+        "name": "素菜或荤菜",
         "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 30 力气",
+    "aliases": []
   },
   {
     "name": "珍稀什锦烧烤",
@@ -869,13 +866,18 @@
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "素菜 或 荤菜",
-        "amount": "×2",
+        "name": "素菜或荤菜",
+        "amount": "×1",
+        "requirement": "紫色"
+      },
+      {
+        "name": "素菜或荤菜",
+        "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 50 力气\n概率效果 · 钓鱼之力 一阶 25秒",
+    "aliases": []
   },
   {
     "name": "梦幻什锦烧烤",
@@ -885,30 +887,34 @@
     "quality": "金色",
     "ingredients": [
       {
-        "name": "素菜 或 荤菜",
-        "amount": "×2",
+        "name": "素菜或荤菜",
+        "amount": "×1",
+        "requirement": "金色"
+      },
+      {
+        "name": "素菜或荤菜",
+        "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 110 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
   },
   {
     "name": "时鱼汤",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "河鱼（鱼类）",
+        "name": "鱼类",
         "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 40 力气",
+    "aliases": []
   },
   {
     "name": "番茄龙虾汤",
@@ -928,18 +934,18 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 40 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "靓仔鱼虾汤",
     "cookware": "煮锅",
     "mode": "列表",
     "category": "汤羹",
-    "quality": "紫色",
+    "quality": "任意品质",
     "ingredients": [
       {
-        "name": "海鱼 或 虾类 或 龙虾",
+        "name": "海鱼",
         "amount": "×1",
         "requirement": null
       },
@@ -949,9 +955,7 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质海鲜。\n新旧资料的食材或用量有差异；新旧资料的品质标记有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 40 力气",
     "aliases": [
       "靓仔虾鱼汤"
     ]
@@ -959,7 +963,7 @@
   {
     "name": "菌菇鲜鱼羹",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
     "quality": "任意品质",
     "ingredients": [
@@ -974,71 +978,66 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 40 力气",
     "aliases": [
       "蘑菇鲜鱼羹"
     ]
   },
   {
-    "name": "鲜笋鱼汤",
+    "name": "鲜笃鱼汤",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
-    "quality": "金色",
+    "quality": "紫色",
     "ingredients": [
       {
-        "name": "竹子（竹笋）",
+        "name": "竹笋",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "蔬菜类",
         "amount": "×1",
         "requirement": null
       },
       {
         "name": "鱼类",
         "amount": "×1",
-        "requirement": "金色品质"
-      },
-      {
-        "name": "蔬菜",
-        "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：必须含金色品质鱼类；竹子普通即可。\n新旧资料的品质标记有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "招牌 · 恢复 80 力气\n概率效果 · 钓鱼之力 一阶 25秒",
     "aliases": [
-      "鲜笃鱼汤"
+      "鲜笋鱼汤"
     ]
   },
   {
-    "name": "珍蟹腌笋鲜",
+    "name": "珍蟹腌笃鲜",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "蟹类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
-        "name": "竹子",
+        "name": "竹笋",
         "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "招牌 · 恢复 80 力气\n概率效果 · 大力敲伐 一阶 6次",
     "aliases": [
-      "珍蟹腌笃鲜"
+      "珍蟹腌笋鲜"
     ]
   },
   {
     "name": "菌菇汤",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
     "quality": "任意品质",
     "ingredients": [
@@ -1048,9 +1047,7 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 30 力气",
     "aliases": [
       "蘑菇汤"
     ]
@@ -1058,7 +1055,7 @@
   {
     "name": "海胆龙虾汤",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
     "quality": "任意品质",
     "ingredients": [
@@ -1073,15 +1070,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 40 力气",
+    "aliases": []
   },
   {
     "name": "梦幻胡萝卜浓汤",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "土豆",
@@ -1101,18 +1098,18 @@
       {
         "name": "胡萝卜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 快速翻土 三阶 100秒",
+    "aliases": []
   },
   {
     "name": "恰卡贝羹",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "辣椒",
@@ -1127,18 +1124,18 @@
       {
         "name": "贝类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 80 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "肉饼蒸蛋",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "肉",
@@ -1151,20 +1148,20 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 35 力气",
+    "aliases": []
   },
   {
     "name": "无限卷心暖汤锅",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "卷心菜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "肉",
@@ -1177,52 +1174,54 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 60 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "四时蔬果汤",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "汤羹",
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
-        "name": "蔬菜",
+        "name": "蔬菜类",
         "amount": "×1",
-        "requirement": "紫色品质"
+        "requirement": null
       }
     ],
-    "note": "品质要求：必须用紫色品质蔬菜。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 50 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "花香蜜瓜派",
-    "cookware": "煮锅",
-    "mode": "待确认",
+    "cookware": "烤箱",
+    "mode": "列表",
     "category": "甜点",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "甜瓜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "小麦",
         "amount": "×1",
-        "requirement": "紫色品质"
+        "requirement": null
+      },
+      {
+        "name": "鲜花",
+        "amount": "×1",
+        "requirement": null
       }
     ],
-    "note": "品质要求：必须用紫色品质小麦。\n新文档将鲜花列为可加项。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 大力播洒 一阶 4次",
     "aliases": [
       "蜜瓜糖派"
     ]
@@ -1230,7 +1229,7 @@
   {
     "name": "竹香苹果冰",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "甜点",
     "quality": "紫色",
     "ingredients": [
@@ -1240,63 +1239,67 @@
         "requirement": null
       },
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。\n秘制·云果\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "云果友邻事件获得\n秘制 · 恢复 60 力气\n概率效果 · 大力敲伐 一阶 6次",
+    "aliases": []
   },
   {
     "name": "独角仙米面包",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "甜点",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "稻米",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。\n秘制·伊佐奇\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "伊佐奇友邻事件获得\n秘制 · 恢复 80 力气\n概率效果 · 大力敲伐 一阶 6次",
+    "aliases": []
   },
   {
     "name": "琉璃水果派",
-    "cookware": "煮锅",
-    "mode": "待确认",
+    "cookware": "烤箱",
+    "mode": "特殊获取",
     "category": "甜点",
-    "quality": "金色",
+    "quality": "紫色",
     "ingredients": [
       {
-        "name": "谷物",
+        "name": "小麦",
         "amount": "×1",
-        "requirement": "金色品质"
+        "requirement": null
       },
       {
-        "name": "水果 或 番茄",
+        "name": "水果类",
         "amount": "×1",
-        "requirement": "金色品质"
+        "requirement": "紫色"
+      },
+      {
+        "name": "奶",
+        "amount": "×1",
+        "requirement": null
       }
     ],
-    "note": "品质要求：谷物与水果/番茄均需金色品质（双金要求）。\n秘制·获取待确认\n需先解锁对应秘制菜谱。\n旧资料的厨具为烤箱；新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "完成友邻事件\n秘制 · 恢复 80 力气\n概率效果 · 大力敲伐 一阶 6次",
+    "aliases": []
   },
   {
     "name": "莓果拌拌碗",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "火龙果",
@@ -1314,20 +1317,20 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 50 力气\n概率效果 · 快乐传递 一阶",
+    "aliases": []
   },
   {
     "name": "橙香桃包",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "小麦",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "黄色水果",
@@ -1335,20 +1338,20 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。\n秘制·蛮蛮\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "友邻特别玩法获得\n秘制 · 恢复 80 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "斑斓桃包",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "小麦",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "绿色水果",
@@ -1356,20 +1359,20 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。\n秘制·蛮蛮\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "友邻特别玩法获得\n秘制 · 恢复 80 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "蓝莓桃包",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "小麦",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "蓝色水果",
@@ -1377,16 +1380,21 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。\n秘制·蛮蛮\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "友邻特别玩法获得\n秘制 · 恢复 80 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "草莓奶蛋糕",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
     "quality": "任意品质",
     "ingredients": [
+      {
+        "name": "奶",
+        "amount": "×1",
+        "requirement": null
+      },
       {
         "name": "小麦",
         "amount": "×1",
@@ -1396,28 +1404,22 @@
         "name": "草莓",
         "amount": "×1",
         "requirement": null
-      },
-      {
-        "name": "奶",
-        "amount": "×1",
-        "requirement": null
       }
     ],
-    "note": "品质要求：普通品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 50 力气\n概率效果 · 快乐传递 一阶",
+    "aliases": []
   },
   {
     "name": "三色果米糕",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "稻米",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "绿色水果",
@@ -1435,18 +1437,18 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 100 力气\n概率效果 · 大力播洒 二阶 8次",
+    "aliases": []
   },
   {
     "name": "麦烘蛋糕",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       },
@@ -1456,19 +1458,18 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 35 力气",
+    "aliases": []
   },
   {
     "name": "香米糕",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       },
@@ -1483,36 +1484,18 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可（紫谷物可出紫成品）。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 50 力气\n概率效果 · 快乐传递 一阶",
+    "aliases": []
   },
   {
     "name": "烤米布丁",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
     "quality": "任意品质",
     "ingredients": [
       {
         "name": "稻米",
-        "amount": "×2",
-        "requirement": null
-      }
-    ],
-    "note": "品质要求：普通即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
-  },
-  {
-    "name": "云朵小饼干",
-    "cookware": "烤箱",
-    "mode": "待确认",
-    "category": "甜点",
-    "quality": "待确认",
-    "ingredients": [
-      {
-        "name": "小麦",
         "amount": "×1",
         "requirement": null
       },
@@ -1522,15 +1505,36 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。\n秘制·绵朵莉\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 35 力气\n概率效果 · 大力敲伐 一阶 6次",
+    "aliases": []
+  },
+  {
+    "name": "云朵小饼干",
+    "cookware": "烤箱",
+    "mode": "特殊获取",
+    "category": "甜点",
+    "quality": "紫色",
+    "ingredients": [
+      {
+        "name": "小麦",
+        "amount": "×1",
+        "requirement": "紫色"
+      },
+      {
+        "name": "奶",
+        "amount": "×1",
+        "requirement": null
+      }
+    ],
+    "note": "绵朵莉友邻事件获得\n秘制 · 恢复 70 力气\n概率效果 · 快乐传递 二阶",
+    "aliases": []
   },
   {
     "name": "百果甜甜圈",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "小麦",
@@ -1538,20 +1542,20 @@
         "requirement": null
       },
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：原图标为待确认。\n秘制·缇卡\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "缇卡友邻事件获得\n秘制 · 恢复 80 力气\n概率效果 · 快乐传递 二阶",
+    "aliases": []
   },
   {
     "name": "果味爆米花",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "玉米",
@@ -1569,20 +1573,20 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 50 力气",
+    "aliases": []
   },
   {
-    "name": "红穗缀桃包",
+    "name": "红穗绛桃包",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "小麦",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "红色水果",
@@ -1590,23 +1594,22 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。\n秘制·蛮蛮\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "蛮蛮友邻事件获得\n秘制 · 恢复 80 力气\n概率效果 · 大力播洒 一阶 4次",
     "aliases": [
-      "红穗绛桃包"
+      "红穗缀桃包"
     ]
   },
   {
     "name": "蓝莓厚乳松饼",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "蓝莓",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "小麦",
@@ -1619,42 +1622,46 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "梦幻草莓奶蛋糕",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
     "quality": "金色",
     "ingredients": [
       {
-        "name": "小麦",
+        "name": "蛋",
         "amount": "×1",
-        "requirement": "金色品质"
-      },
-      {
-        "name": "草莓",
-        "amount": "×1",
-        "requirement": "金色品质"
+        "requirement": null
       },
       {
         "name": "奶",
         "amount": "×1",
-        "requirement": "金色品质"
+        "requirement": null
+      },
+      {
+        "name": "小麦",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "草莓",
+        "amount": "×1",
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：草莓、奶和小麦均需金色品质。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 大力敲伐 三阶 15次",
+    "aliases": []
   },
   {
     "name": "梦幻冲击土豆派",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "奶",
@@ -1662,7 +1669,7 @@
         "requirement": null
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       },
@@ -1674,18 +1681,18 @@
       {
         "name": "土豆",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 180 力气\n概率效果 · 大力播洒 三阶 10次",
+    "aliases": []
   },
   {
     "name": "梦幻流心菠萝挞",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "蛋",
@@ -1705,18 +1712,18 @@
       {
         "name": "菠萝",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 180 力气\n概率效果 · 大力播洒 三阶 10次",
+    "aliases": []
   },
   {
     "name": "梦幻流心火蛋糕",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "小麦",
@@ -1736,31 +1743,26 @@
       {
         "name": "火龙果",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 180 力气\n概率效果 · 大力播洒 三阶 10次",
+    "aliases": []
   },
   {
     "name": "梦幻星莓漫游派",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
     "quality": "金色",
     "ingredients": [
       {
-        "name": "蓝莓",
-        "amount": "×1",
-        "requirement": "金色品质"
-      },
-      {
-        "name": "小麦",
+        "name": "鱼类",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "鱼类",
+        "name": "小麦",
         "amount": "×1",
         "requirement": null
       },
@@ -1768,26 +1770,30 @@
         "name": "贝类",
         "amount": "×1",
         "requirement": null
+      },
+      {
+        "name": "蓝莓",
+        "amount": "×1",
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：必须含金色品质蓝莓。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 大力敲伐 三阶 15次",
+    "aliases": []
   },
   {
     "name": "蒜香流心奶面包",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "甜点",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "大蒜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       },
@@ -1797,78 +1803,71 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 50 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "和煦花果茶",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "鲜花",
+        "name": "水果或鲜花",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "水果 或 鲜花",
+        "name": "鲜花",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可，无紫色/金色要求。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 30 力气",
+    "aliases": []
   },
   {
     "name": "甜瓜珍色花茶",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
-    "quality": "任意品质",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "甜瓜",
-        "amount": "×1",
+        "amount": "×2",
         "requirement": null
       },
       {
         "name": "鲜花",
         "amount": "×1",
-        "requirement": null
-      },
-      {
-        "name": "甜瓜",
-        "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "馥郁瓜果茶",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 30 力气",
+    "aliases": []
   },
   {
     "name": "甜饼果茶",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
@@ -1878,47 +1877,41 @@
         "requirement": null
       },
       {
-        "name": "奶",
-        "amount": "×1",
-        "requirement": null
-      },
-      {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。\n秘制\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "完成相关备忘事项\n秘制 · 恢复 35 力气",
+    "aliases": []
   },
   {
     "name": "绚烂果汁",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 30 力气",
+    "aliases": []
   },
   {
     "name": "漫香果麦奶",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "小麦",
@@ -1931,31 +1924,28 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质食材。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 60 力气\n概率效果 · 快乐传递 一阶",
+    "aliases": []
   },
   {
     "name": "恬恬米果酿",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "水稻（谷物）",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 35 力气",
     "aliases": [
       "恬恬莓米酿"
     ]
@@ -1963,51 +1953,49 @@
   {
     "name": "青蔬果汁",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "蔬菜",
+        "name": "蔬菜类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 35 力气",
+    "aliases": []
   },
   {
     "name": "绵绵麦奶",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "小麦",
+        "name": "谷物类",
         "amount": "×1",
-        "requirement": "紫色品质"
+        "requirement": "紫色"
       },
       {
-        "name": "牛奶",
+        "name": "奶",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：必须用紫色品质小麦（配金奶可出金色）。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 50 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "禾夏米麦奶",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
@@ -2017,7 +2005,7 @@
         "requirement": null
       },
       {
-        "name": "水稻",
+        "name": "稻米",
         "amount": "×1",
         "requirement": null
       },
@@ -2027,14 +2015,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 45 力气",
+    "aliases": []
   },
   {
     "name": "珍蔬麦饮",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "紫色",
     "ingredients": [
@@ -2044,24 +2031,23 @@
         "requirement": null
       },
       {
-        "name": "蔬菜",
+        "name": "蔬菜类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质食材。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "禾夏果米酿",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水稻",
+        "name": "稻米",
         "amount": "×1",
         "requirement": null
       },
@@ -2076,36 +2062,34 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 50 力气",
+    "aliases": []
   },
   {
     "name": "甘蔬米酪",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "蔬菜",
+        "name": "稻米",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "水稻（稻米）",
+        "name": "蔬菜类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 35 力气",
+    "aliases": []
   },
   {
     "name": "多彩萃蔬汁",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
@@ -2115,31 +2099,30 @@
         "requirement": null
       },
       {
-        "name": "黄色水果",
+        "name": "绿色蔬菜",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "绿色蔬菜",
+        "name": "黄色水果",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可（三色必需，缺色不出）。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 50 力气",
+    "aliases": []
   },
   {
     "name": "潮汐优格",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "饮品",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "贝类",
@@ -2147,15 +2130,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。\n秘制·纳蕾娜\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "完成友邻事件\n秘制 · 恢复 90 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
   },
   {
     "name": "禾夏果一杯",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "苹果",
@@ -2173,15 +2156,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 40 力气",
+    "aliases": []
   },
   {
     "name": "花果罐罐奶",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "奶",
@@ -2189,25 +2172,25 @@
         "requirement": null
       },
       {
-        "name": "水果 或 鲜花",
+        "name": "水果或鲜花",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 35 力气",
+    "aliases": []
   },
   {
-    "name": "火龙果芒酪酬",
+    "name": "火龙果芒酪酪",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "火龙果",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "芒果",
@@ -2220,18 +2203,17 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "招牌 · 恢复 60 力气\n概率效果 · 大力播洒 一阶 4次",
     "aliases": [
-      "火龙果芒酪酪"
+      "火龙果芒酪酬"
     ]
   },
   {
-    "name": "烈火菠萝",
+    "name": "烈火萝萝",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "菠萝",
@@ -2244,23 +2226,22 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 35 力气",
     "aliases": [
-      "烈火萝萝"
+      "烈火菠萝"
     ]
   },
   {
-    "name": "莓花乳",
+    "name": "莓莓花乳",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "草莓",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "鲜花",
@@ -2273,18 +2254,17 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "招牌 · 恢复 60 力气\n概率效果 · 快乐传递 一阶",
     "aliases": [
-      "莓莓花乳"
+      "莓花乳"
     ]
   },
   {
     "name": "梦幻百香溢满杯",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "蓝莓",
@@ -2297,25 +2277,25 @@
         "requirement": null
       },
       {
-        "name": "苹果",
+        "name": "甜瓜",
         "amount": "×1",
         "requirement": null
       },
       {
         "name": "百香果",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 大力播洒 二阶 8次",
+    "aliases": []
   },
   {
     "name": "梦幻甜瓜莓梦汁",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "草莓",
@@ -2335,18 +2315,18 @@
       {
         "name": "甜瓜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
   },
   {
     "name": "树果一号派对",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "芒果",
@@ -2369,13 +2349,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 60 力气",
+    "aliases": []
   },
   {
     "name": "塔法果一杯",
     "cookware": "榨汁机",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
@@ -2395,8 +2375,8 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 40 力气",
+    "aliases": []
   },
   {
     "name": "家常什锦饮",
@@ -2406,13 +2386,13 @@
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "素菜 或 荤菜",
+        "name": "素菜或荤菜",
         "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 30 力气",
+    "aliases": []
   },
   {
     "name": "珍稀什锦饮",
@@ -2422,13 +2402,18 @@
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "素菜 或 荤菜",
-        "amount": "×2",
+        "name": "素菜或荤菜",
+        "amount": "×1",
+        "requirement": "紫色"
+      },
+      {
+        "name": "素菜或荤菜",
+        "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 50 力气\n概率效果 · 大力敲伐 一阶 6次",
+    "aliases": []
   },
   {
     "name": "梦幻什锦饮",
@@ -2438,18 +2423,23 @@
     "quality": "金色",
     "ingredients": [
       {
-        "name": "素菜 或 荤菜",
-        "amount": "×2",
+        "name": "素菜或荤菜",
+        "amount": "×1",
+        "requirement": "金色"
+      },
+      {
+        "name": "素菜或荤菜",
+        "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 110 力气\n概率效果 · 大力播洒 二阶 8次",
+    "aliases": []
   },
   {
     "name": "裹裹虾炸鱼",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炸物",
     "quality": "紫色",
     "ingredients": [
@@ -2459,30 +2449,30 @@
         "requirement": null
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       },
       {
         "name": "虾类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 80 力气\n概率效果 · 钓鱼之力 一阶 25秒",
+    "aliases": []
   },
   {
     "name": "梦幻三仙过海鱼",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炸物",
     "quality": "金色",
     "ingredients": [
       {
         "name": "海鱼",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       },
       {
         "name": "蘑菇",
@@ -2495,15 +2485,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 130 力气\n概率效果 · 钓鱼之力 三阶 60秒",
+    "aliases": []
   },
   {
     "name": "轰炸大菇肉",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "特殊获取",
     "category": "炸物",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "蘑菇",
@@ -2513,18 +2503,18 @@
       {
         "name": "海鲜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：原图标为待确认。\n秘制·热贝尔\n需先解锁对应秘制菜谱。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "热贝尔友邻事件获得\n秘制 · 恢复 90 力气\n概率效果 · 大力敲伐 二阶 9次",
+    "aliases": []
   },
   {
-    "name": "梦幻茄蛋丸子宴",
+    "name": "梦幻茄鲞丸子宴",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炸物",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "肉",
@@ -2537,28 +2527,27 @@
         "requirement": null
       },
       {
-        "name": "竹子",
+        "name": "竹笋",
         "amount": "×1",
         "requirement": null
       },
       {
         "name": "茄子",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 大力敲伐 三阶 15次",
     "aliases": [
-      "梦幻茄鲞丸子宴"
+      "梦幻茄蛋丸子宴"
     ]
   },
   {
     "name": "番茄烤薯饼",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炸物",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "土豆",
@@ -2571,15 +2560,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 35 力气",
+    "aliases": []
   },
   {
     "name": "酥脆茄盒",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "炸物",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "茄子",
@@ -2592,30 +2581,28 @@
         "requirement": null
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 45 力气",
+    "aliases": []
   },
   {
     "name": "谷物粥",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×2",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 40 力气\n概率效果 · 大力敲伐 一阶 6次",
     "aliases": [
       "云片粥"
     ]
@@ -2623,24 +2610,28 @@
   {
     "name": "果蔬沙拉",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "蔬菜",
+        "name": "黄瓜",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "胡萝卜",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 60 力气",
+    "aliases": []
   },
   {
     "name": "乡野粥",
@@ -2650,24 +2641,23 @@
     "quality": "任意品质",
     "ingredients": [
       {
-        "name": "蔬菜",
+        "name": "蔬菜类",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 40 力气",
+    "aliases": []
   },
   {
     "name": "握鱼大手卷",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
@@ -2684,16 +2674,16 @@
       {
         "name": "稻米",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 90 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
   },
   {
     "name": "拾贝粥",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "任意品质",
     "ingredients": [
@@ -2703,40 +2693,39 @@
         "requirement": null
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 45 力气",
+    "aliases": []
   },
   {
     "name": "海鲜粥",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "紫色",
+    "quality": "任意品质",
     "ingredients": [
       {
-        "name": "稻米（水稻）",
+        "name": "海鲜",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "海鲜",
+        "name": "谷物类",
         "amount": "×1",
-        "requirement": "紫色品质"
+        "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质海鲜；稻米普通即可。\n新旧资料的食材或用量有差异；新旧资料的品质标记有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 45 力气",
+    "aliases": []
   },
   {
     "name": "多果流彩捞饭",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
@@ -2756,74 +2745,82 @@
         "requirement": null
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 110 力气\n概率效果 · 快乐传递 二阶",
+    "aliases": []
   },
   {
     "name": "晶彩蒸鱼饭",
     "cookware": "煮锅",
-    "mode": "待确认",
-    "category": "主食",
-    "quality": "任意品质",
-    "ingredients": [
-      {
-        "name": "谷物",
-        "amount": "×1",
-        "requirement": null
-      },
-      {
-        "name": "河鱼",
-        "amount": "×1",
-        "requirement": null
-      }
-    ],
-    "note": "品质要求：普通（白）品质即可。\n新旧资料的食材或用量有差异；新旧资料的品质标记有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
-  },
-  {
-    "name": "外婆菜饭",
-    "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "蔬菜 或 稻米",
+        "name": "淡水鱼",
         "amount": "×1",
-        "requirement": "蔬菜为紫色及以上，或用金色稻米"
+        "requirement": "紫色"
       },
       {
-        "name": "谷物",
+        "name": "稻米",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "胡萝卜 或 卷心菜",
-        "amount": "用量未注明",
+        "name": "蔬菜类",
+        "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质以上蔬菜（用金稻米可出金色）。\n新旧资料的食材或用量有差异；新旧资料的品质标记有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 90 力气\n概率效果 · 钓鱼之力 二阶 40秒",
+    "aliases": []
+  },
+  {
+    "name": "外婆菜饭",
+    "cookware": "煮锅",
+    "mode": "列表",
+    "category": "主食",
+    "quality": "紫色",
+    "ingredients": [
+      {
+        "name": "胡萝卜",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "番茄",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "卷心菜",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "谷物类",
+        "amount": "×1",
+        "requirement": "紫色"
+      }
+    ],
+    "note": "宴客 · 恢复 110 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
   },
   {
     "name": "梦幻鱼鲜寿司",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "金色",
     "ingredients": [
       {
         "name": "鱼类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       },
       {
         "name": "稻米",
@@ -2836,41 +2833,41 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 180 力气\n概率效果 · 钓鱼之力 三阶 60秒",
+    "aliases": []
   },
   {
     "name": "菠萝烩饭",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "菠萝",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 60 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "茄茄擂辣饭",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "茄子",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "辣椒",
@@ -2883,15 +2880,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "健康金玉沙拉",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "番茄",
@@ -2901,7 +2898,7 @@
       {
         "name": "黄瓜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "卷心菜",
@@ -2909,23 +2906,23 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 80 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "梦幻海胆丛林筵",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
-        "name": "蔬菜",
+        "name": "蔬菜类",
         "amount": "×1",
         "requirement": null
       },
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
@@ -2937,16 +2934,16 @@
       {
         "name": "海胆",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 150 力气\n概率效果 · 轻盈潜行 二阶 40秒",
+    "aliases": []
   },
   {
     "name": "梦幻金玉满堂饭",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "金色",
     "ingredients": [
@@ -2968,18 +2965,18 @@
       {
         "name": "稻米",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：需用到金色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 快速翻土 三阶 100秒",
+    "aliases": []
   },
   {
-    "name": "梦幻卷心仙卷卷",
+    "name": "梦幻卷心仙春卷",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "肉",
@@ -2994,21 +2991,20 @@
       {
         "name": "卷心菜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "宴客 · 恢复 160 力气\n概率效果 · 钓鱼之力 三阶 60秒",
     "aliases": [
-      "梦幻卷心仙春卷"
+      "梦幻卷心仙卷卷"
     ]
   },
   {
     "name": "梦幻炝爆辣鲜饭",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "海鲜",
@@ -3028,18 +3024,18 @@
       {
         "name": "辣椒",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 190 力气\n概率效果 · 大力播洒 三阶 10次",
+    "aliases": []
   },
   {
     "name": "梦幻全家福塔可",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "虾类",
@@ -3059,18 +3055,18 @@
       {
         "name": "玉米",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 180 力气\n概率效果 · 轻盈潜行 三阶 60秒",
+    "aliases": []
   },
   {
     "name": "梦幻舒身沙拉",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "辣椒",
@@ -3090,23 +3086,23 @@
       {
         "name": "黄瓜",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 180 力气\n概率效果 · 大力播洒 三阶 10次",
+    "aliases": []
   },
   {
     "name": "莎莎酱辣卷饼",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "辣椒",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "肉",
@@ -3114,25 +3110,25 @@
         "requirement": null
       },
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 70 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "蔬山土豆泥",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "紫色",
     "ingredients": [
       {
         "name": "土豆",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "蔬菜类",
@@ -3140,18 +3136,18 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 60 力气",
+    "aliases": []
   },
   {
     "name": "天然沙拉",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "任意品质",
     "ingredients": [
       {
-        "name": "水果 或 鲜花",
+        "name": "水果或鲜花",
         "amount": "×1",
         "requirement": null
       },
@@ -3161,21 +3157,16 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 35 力气",
+    "aliases": []
   },
   {
     "name": "番茄炸鱼披萨",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "任意品质",
     "ingredients": [
-      {
-        "name": "小麦",
-        "amount": "×1",
-        "requirement": null
-      },
       {
         "name": "番茄",
         "amount": "×1",
@@ -3185,82 +3176,82 @@
         "name": "鱼类",
         "amount": "×1",
         "requirement": null
-      }
-    ],
-    "note": "品质要求：普通即可（紫番茄可出紫成品）。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
-  },
-  {
-    "name": "鱼香焗饭",
-    "cookware": "烤箱",
-    "mode": "待确认",
-    "category": "主食",
-    "quality": "任意品质",
-    "ingredients": [
-      {
-        "name": "鱼（鱼类）",
-        "amount": "×1",
-        "requirement": null
       },
-      {
-        "name": "水稻",
-        "amount": "×1",
-        "requirement": null
-      }
-    ],
-    "note": "品质要求：普通即可。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
-  },
-  {
-    "name": "美味海风披萨",
-    "cookware": "烤箱",
-    "mode": "待确认",
-    "category": "主食",
-    "quality": "紫色",
-    "ingredients": [
       {
         "name": "小麦",
         "amount": "×1",
         "requirement": null
-      },
+      }
+    ],
+    "note": "招牌 · 恢复 60 力气\n概率效果 · 钓鱼之力 一阶 25秒",
+    "aliases": []
+  },
+  {
+    "name": "鱼香焗饭",
+    "cookware": "烤箱",
+    "mode": "列表",
+    "category": "主食",
+    "quality": "任意品质",
+    "ingredients": [
       {
-        "name": "海鲜",
+        "name": "鱼类",
         "amount": "×1",
-        "requirement": "紫色品质"
+        "requirement": null
       },
       {
-        "name": "蔬菜",
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含紫色品质海鲜（配金海鲜可出金色）。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 45 力气",
+    "aliases": []
   },
   {
-    "name": "海烩焗饭",
+    "name": "美味海风披萨",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "海鲜",
         "amount": "×1",
-        "requirement": "紫色品质"
+        "requirement": null
       },
       {
-        "name": "稻米（谷物）",
+        "name": "蔬菜类",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "小麦",
+        "amount": "×1",
+        "requirement": "紫色"
+      }
+    ],
+    "note": "招牌 · 恢复 110 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
+  },
+  {
+    "name": "海烩焗饭",
+    "cookware": "烤箱",
+    "mode": "列表",
+    "category": "主食",
+    "quality": "紫色",
+    "ingredients": [
+      {
+        "name": "海鲜",
+        "amount": "×1",
+        "requirement": "紫色"
+      },
+      {
+        "name": "谷物类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含紫色品质海鲜。\n新旧资料的食材或用量有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "简单 · 恢复 70 力气\n概率效果 · 轻盈潜行 一阶 25秒",
     "aliases": [
       "海鲜焗饭"
     ]
@@ -3268,7 +3259,7 @@
   {
     "name": "田园蔬荟披萨",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "任意品质",
     "ingredients": [
@@ -3288,21 +3279,20 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 60 力气\n概率效果 · 快速翻土 一阶 40秒",
+    "aliases": []
   },
   {
     "name": "三色蔬焗饭",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "谷物",
+        "name": "谷物类",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       },
       {
         "name": "绿色蔬菜",
@@ -3320,15 +3310,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 110 力气\n概率效果 · 大力播洒 二阶 8次",
+    "aliases": []
   },
   {
     "name": "梦幻麦千层汉堡",
     "cookware": "烤箱",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "卷心菜",
@@ -3348,16 +3338,16 @@
       {
         "name": "小麦",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 170 力气\n概率效果 · 大力播洒 三阶 10次",
+    "aliases": []
   },
   {
     "name": "鱼蔬大拉面",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
@@ -3374,23 +3364,23 @@
       {
         "name": "小麦",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：需用到紫色品质食材。图中未标明具体槽位。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "招牌 · 恢复 90 力气\n概率效果 · 快速翻土 二阶 70秒",
+    "aliases": []
   },
   {
     "name": "海鲜大铺面",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
       {
         "name": "海鲜",
         "amount": "×1",
-        "requirement": "紫色品质"
+        "requirement": "紫色"
       },
       {
         "name": "小麦",
@@ -3398,38 +3388,36 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含紫色品质海鲜。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 70 力气\n概率效果 · 轻盈潜行 一阶 25秒",
+    "aliases": []
   },
   {
     "name": "沁凉水果面",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
       {
-        "name": "水果",
+        "name": "水果类",
         "amount": "×1",
         "requirement": null
       },
       {
         "name": "小麦",
         "amount": "×1",
-        "requirement": null
+        "requirement": "紫色"
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质食材。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 60 力气\n概率效果 · 大力播洒 一阶 4次",
+    "aliases": []
   },
   {
     "name": "暖暖阳汤面",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "紫色",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "小麦",
@@ -3437,14 +3425,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：必须用紫色品质小麦。\n新旧资料的品质标记有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 40 力气",
+    "aliases": []
   },
   {
     "name": "年糕蔬菇面",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
     "quality": "任意品质",
     "ingredients": [
@@ -3469,15 +3456,15 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：任意品质。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 80 力气\n概率效果 · 大力敲伐 一阶 6次",
+    "aliases": []
   },
   {
     "name": "乡蔬小麦面",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "紫色",
+    "quality": "任意品质",
     "ingredients": [
       {
         "name": "小麦",
@@ -3485,21 +3472,20 @@
         "requirement": null
       },
       {
-        "name": "蔬菜",
+        "name": "蔬菜类",
         "amount": "×1",
         "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质食材（紫麦或紫蔬）。\n新旧资料的品质标记有差异，本条采用新文档，以游戏内图鉴为准。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
-    "previousSource": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "简单 · 恢复 40 力气",
+    "aliases": []
   },
   {
     "name": "梦幻番茄汤汁面",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "列表",
     "category": "主食",
-    "quality": "待确认",
+    "quality": "金色",
     "ingredients": [
       {
         "name": "大蒜",
@@ -3519,99 +3505,357 @@
       {
         "name": "番茄",
         "amount": "×1",
-        "requirement": null
+        "requirement": "金色"
       }
     ],
-    "note": "品质要求：原图标为待确认。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "宴客 · 恢复 190 力气\n概率效果 · 快速翻土 三阶 100秒",
+    "aliases": []
   },
   {
     "name": "奇迹盛宴大锅炖",
-    "cookware": null,
+    "cookware": "通用",
     "mode": "特殊获取",
     "category": "奇迹盛宴",
     "quality": "不适用",
     "ingredients": [],
-    "note": "奇迹盛宴；原图未列直接制作配方。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "烹饪炖菜时有概率获得，无固定配方。\n奇迹盛宴 · 恢复 180 力气",
+    "aliases": []
   },
   {
     "name": "奇迹盛宴大烤串",
-    "cookware": null,
+    "cookware": "通用",
     "mode": "特殊获取",
     "category": "奇迹盛宴",
     "quality": "不适用",
     "ingredients": [],
-    "note": "奇迹盛宴；原图未列直接制作配方。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "烹饪烧烤时有概率获得，无固定配方。\n奇迹盛宴 · 恢复 180 力气",
+    "aliases": []
   },
   {
     "name": "奇迹盛宴丰年饭",
-    "cookware": null,
+    "cookware": "通用",
     "mode": "特殊获取",
     "category": "奇迹盛宴",
     "quality": "不适用",
     "ingredients": [],
-    "note": "奇迹盛宴；原图未列直接制作配方。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "烹饪主食时有概率获得，无固定配方。\n奇迹盛宴 · 恢复 180 力气",
+    "aliases": []
   },
   {
     "name": "奇迹盛宴极火炒",
-    "cookware": null,
+    "cookware": "通用",
     "mode": "特殊获取",
     "category": "奇迹盛宴",
     "quality": "不适用",
     "ingredients": [],
-    "note": "奇迹盛宴；原图未列直接制作配方。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "烹饪炒菜时有概率获得，无固定配方。\n奇迹盛宴 · 恢复 180 力气",
+    "aliases": []
   },
   {
     "name": "奇迹盛宴甜点塔",
-    "cookware": null,
+    "cookware": "通用",
     "mode": "特殊获取",
     "category": "奇迹盛宴",
     "quality": "不适用",
     "ingredients": [],
-    "note": "奇迹盛宴；原图未列直接制作配方。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "烹饪甜点时有概率获得，无固定配方。\n奇迹盛宴 · 恢复 180 力气",
+    "aliases": []
   },
   {
     "name": "奇迹盛宴瓦罐汤",
-    "cookware": null,
+    "cookware": "通用",
     "mode": "特殊获取",
     "category": "奇迹盛宴",
     "quality": "不适用",
     "ingredients": [],
-    "note": "奇迹盛宴；原图未列直接制作配方。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "烹饪汤羹时有概率获得，无固定配方。\n奇迹盛宴 · 恢复 180 力气",
+    "aliases": []
   },
   {
-    "name": "奇迹盛宴炸串桶",
-    "cookware": null,
+    "name": "奇迹盛宴炸串碗",
+    "cookware": "通用",
     "mode": "特殊获取",
     "category": "奇迹盛宴",
     "quality": "不适用",
     "ingredients": [],
-    "note": "奇迹盛宴；原图未列直接制作配方。",
-    "source": "https://www.miyoushe.com/planet/article/79971999",
+    "note": "烹饪炸物时有概率获得，无固定配方。\n奇迹盛宴 · 恢复 180 力气",
     "aliases": [
-      "奇迹盛宴炸串碗"
+      "奇迹盛宴炸串桶"
     ]
   },
   {
     "name": "奇迹盛宴畅饮桶",
-    "cookware": null,
+    "cookware": "通用",
     "mode": "特殊获取",
     "category": "奇迹盛宴",
     "quality": "不适用",
     "ingredients": [],
-    "note": "奇迹盛宴；原图以金色标示此菜，未列投料配方。",
-    "source": "https://www.miyoushe.com/planet/article/79971999"
+    "note": "烹饪饮品时有概率获得，无固定配方。\n奇迹盛宴 · 恢复 180 力气",
+    "aliases": []
+  },
+  {
+    "name": "新春饺子",
+    "cookware": "煮锅",
+    "mode": "特殊获取",
+    "category": "主食",
+    "quality": "任意品质",
+    "ingredients": [
+      {
+        "name": "谷物类",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "鱼类",
+        "amount": "×1",
+        "requirement": null
+      }
+    ],
+    "note": "新春限定，开放时间以游戏内活动为准。\n秘制 · 恢复 60 力气",
+    "aliases": []
+  },
+  {
+    "name": "新春汤圆",
+    "cookware": "煮锅",
+    "mode": "特殊获取",
+    "category": "主食",
+    "quality": "任意品质",
+    "ingredients": [
+      {
+        "name": "稻米",
+        "amount": "×2",
+        "requirement": null
+      }
+    ],
+    "note": "新春限定，开放时间以游戏内活动为准。\n秘制 · 恢复 50 力气",
+    "aliases": []
+  },
+  {
+    "name": "羊羊得意糕",
+    "cookware": "煮锅",
+    "mode": "特殊获取",
+    "category": "甜点",
+    "quality": "任意品质",
+    "ingredients": [
+      {
+        "name": "水果类",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "稻米",
+        "amount": "×1",
+        "requirement": null
+      }
+    ],
+    "note": "新春限定，开放时间以游戏内活动为准。\n秘制 · 恢复 50 力气",
+    "aliases": []
+  },
+  {
+    "name": "年有余庆羹",
+    "cookware": "煮锅",
+    "mode": "特殊获取",
+    "category": "汤羹",
+    "quality": "任意品质",
+    "ingredients": [
+      {
+        "name": "鱼类",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "稻米",
+        "amount": "×1",
+        "requirement": null
+      }
+    ],
+    "note": "新春限定，开放时间以游戏内活动为准。\n秘制 · 恢复 60 力气",
+    "aliases": []
+  },
+  {
+    "name": "姜饼曲奇",
+    "cookware": "烤箱",
+    "mode": "特殊获取",
+    "category": "甜点",
+    "quality": "任意品质",
+    "ingredients": [
+      {
+        "name": "蛋",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "奶",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "小麦",
+        "amount": "×1",
+        "requirement": null
+      }
+    ],
+    "note": "「叮铃！星礼节来临」活动获得\n秘制 · 恢复 50 力气",
+    "aliases": []
+  },
+  {
+    "name": "鲜莓慕雪蛋糕",
+    "cookware": "烤箱",
+    "mode": "特殊获取",
+    "category": "甜点",
+    "quality": "紫色",
+    "ingredients": [
+      {
+        "name": "草莓",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "小麦",
+        "amount": "×1",
+        "requirement": "紫色"
+      },
+      {
+        "name": "奶",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "水果类",
+        "amount": "×1",
+        "requirement": null
+      }
+    ],
+    "note": "体验生日事件\n秘制 · 恢复 90 力气",
+    "aliases": []
+  },
+  {
+    "name": "阳光菠菠蛋糕",
+    "cookware": "烤箱",
+    "mode": "特殊获取",
+    "category": "甜点",
+    "quality": "紫色",
+    "ingredients": [
+      {
+        "name": "菠萝",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "小麦",
+        "amount": "×1",
+        "requirement": "紫色"
+      },
+      {
+        "name": "奶",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "水果类",
+        "amount": "×1",
+        "requirement": null
+      }
+    ],
+    "note": "体验生日事件\n秘制 · 恢复 90 力气",
+    "aliases": []
+  },
+  {
+    "name": "原香醇麦蛋糕",
+    "cookware": "烤箱",
+    "mode": "特殊获取",
+    "category": "甜点",
+    "quality": "紫色",
+    "ingredients": [
+      {
+        "name": "小麦",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "小麦",
+        "amount": "×1",
+        "requirement": "紫色"
+      },
+      {
+        "name": "奶",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "水果类",
+        "amount": "×1",
+        "requirement": null
+      }
+    ],
+    "note": "体验生日事件\n秘制 · 恢复 90 力气",
+    "aliases": []
+  },
+  {
+    "name": "庆祝时刻蛋糕",
+    "cookware": "烤箱",
+    "mode": "特殊获取",
+    "category": "甜点",
+    "quality": "任意品质",
+    "ingredients": [
+      {
+        "name": "水果类",
+        "amount": "×1",
+        "requirement": null
+      },
+      {
+        "name": "谷物类",
+        "amount": "×1",
+        "requirement": null
+      }
+    ],
+    "note": "完成友邻事件\n秘制 · 恢复 50 力气",
+    "aliases": []
+  },
+  {
+    "name": "神秘的茶",
+    "cookware": "通用",
+    "mode": "特殊获取",
+    "category": "神秘菜肴",
+    "quality": "不适用",
+    "ingredients": [],
+    "note": "无固定配方，使用未匹配食材组合时可能获得。\n神秘菜肴 · 恢复 10 力气",
+    "aliases": []
+  },
+  {
+    "name": "神秘的菜",
+    "cookware": "煮锅",
+    "mode": "特殊获取",
+    "category": "神秘菜肴",
+    "quality": "不适用",
+    "ingredients": [],
+    "note": "无固定配方，使用未匹配食材组合时可能获得。\n神秘菜肴 · 恢复 10 力气\n概率效果 · 神秘的味道",
+    "aliases": []
+  },
+  {
+    "name": "神秘的果汁",
+    "cookware": "榨汁机",
+    "mode": "特殊获取",
+    "category": "神秘菜肴",
+    "quality": "不适用",
+    "ingredients": [],
+    "note": "无固定配方，使用未匹配食材组合时可能获得。\n神秘菜肴 · 恢复 10 力气\n概率效果 · 神秘的味道",
+    "aliases": []
+  },
+  {
+    "name": "神秘的烘焙",
+    "cookware": "烤箱",
+    "mode": "特殊获取",
+    "category": "神秘菜肴",
+    "quality": "不适用",
+    "ingredients": [],
+    "note": "无固定配方，使用未匹配食材组合时可能获得。\n神秘菜肴 · 恢复 10 力气\n概率效果 · 神秘的味道",
+    "aliases": []
   },
   {
     "name": "甜瓜香茶",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "饮品",
     "quality": "任意品质",
     "ingredients": [
@@ -3621,13 +3865,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：普通（白）品质即可。",
+    "aliases": []
   },
   {
     "name": "鲜品一品锅",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "炖菜",
     "quality": "任意品质",
     "ingredients": [
@@ -3642,8 +3886,7 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）",
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：普通（白）品质即可。",
     "aliases": [
       "鲜风一品锅"
     ]
@@ -3651,7 +3894,7 @@
   {
     "name": "握鱼手卷",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "主食",
     "quality": "任意品质",
     "ingredients": [
@@ -3661,13 +3904,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：普通（白）品质即可。",
+    "aliases": []
   },
   {
     "name": "锦绣香蔬宴",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "炒菜",
     "quality": "任意品质",
     "ingredients": [
@@ -3682,13 +3925,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：普通（白）品质即可。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：普通（白）品质即可。",
+    "aliases": []
   },
   {
     "name": "蟹蒸鲜",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "汤羹",
     "quality": "紫色",
     "ingredients": [
@@ -3703,13 +3946,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：蟹类或鱼类中至少 1 份为紫色品质。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：蟹类或鱼类中至少 1 份为紫色品质。",
+    "aliases": []
   },
   {
     "name": "霸道海鲜筵",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "炖菜",
     "quality": "紫色",
     "ingredients": [
@@ -3724,13 +3967,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含紫色品质龙虾或鳌虾。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：必须含紫色品质龙虾或鳌虾。",
+    "aliases": []
   },
   {
     "name": "鲜虾炒时蔬",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "炒菜",
     "quality": "紫色",
     "ingredients": [
@@ -3745,13 +3988,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质食材。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：至少 1 份紫色品质食材。",
+    "aliases": []
   },
   {
     "name": "鱼排拉面",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
@@ -3766,13 +4009,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质食材。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：至少 1 份紫色品质食材。",
+    "aliases": []
   },
   {
     "name": "夏日风情锅",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "炖菜",
     "quality": "紫色",
     "ingredients": [
@@ -3787,13 +4030,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质海鲜。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：至少 1 份紫色品质海鲜。",
+    "aliases": []
   },
   {
     "name": "年糕汤面",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "主食",
     "quality": "紫色",
     "ingredients": [
@@ -3808,13 +4051,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：至少 1 份紫色品质谷物。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：至少 1 份紫色品质谷物。",
+    "aliases": []
   },
   {
     "name": "心意龙虾汤",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "汤羹",
     "quality": "紫色",
     "ingredients": [
@@ -3829,13 +4072,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含紫色品质龙虾或鳌虾（可加金色食材冲金色成品）。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：必须含紫色品质龙虾或鳌虾（可加金色食材冲金色成品）。",
+    "aliases": []
   },
   {
     "name": "斑斓鱼跳虾",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "炒菜",
     "quality": "金色",
     "ingredients": [
@@ -3850,13 +4093,13 @@
         "requirement": "金色品质"
       }
     ],
-    "note": "品质要求：必须含金色品质鱼类。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：必须含金色品质鱼类。",
+    "aliases": []
   },
   {
     "name": "青竹鱼炸菇",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "炸物",
     "quality": "金色",
     "ingredients": [
@@ -3871,13 +4114,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含金色品质鱼类。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：必须含金色品质鱼类。",
+    "aliases": []
   },
   {
     "name": "番茄多彩烩",
     "cookware": "煮锅",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": "炖菜",
     "quality": "金色",
     "ingredients": [
@@ -3892,13 +4135,13 @@
         "requirement": null
       }
     ],
-    "note": "品质要求：必须含金色品质番茄。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：必须含金色品质番茄。",
+    "aliases": []
   },
   {
     "name": "金鳞盛宴",
     "cookware": "厨具待确认",
-    "mode": "待确认",
+    "mode": "旧版待核实",
     "category": null,
     "quality": "金色",
     "ingredients": [
@@ -3908,7 +4151,7 @@
         "requirement": "金色品质"
       }
     ],
-    "note": "品质要求：必须金色品质鱼类（大鱼）。",
-    "source": "用户提供：《星布谷地》公测版菜谱大全（2026-12-05）"
+    "note": "旧版待核实，公测资料暂未收录。\n品质要求：必须金色品质鱼类（大鱼）。",
+    "aliases": []
   }
 ]
